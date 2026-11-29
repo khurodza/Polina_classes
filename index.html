@@ -34,6 +34,8 @@
     .lesson-folder .lesson-stack { padding: 6px 4px 4px; }
     .lesson-stamp.code { font-size: .95rem; letter-spacing: -.02em; }
     #lyceumGrid .empty-state { padding: 22px 20px; }
+    #planLink { grid-column: 1 / -1; }
+    #planLink[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -65,7 +67,28 @@
       <span class="dh-icon">🃏</span>
       <span><b>Flashcards</b><small>Topic decks: flip, learn, match, test</small></span>
     </a>
+    <!-- teacher only: shown when the teacher is signed in (or the page is opened from this computer) -->
+    <a class="dict-home-link" id="planLink" href="plan-lyceum.html" hidden>
+      <span class="dh-icon">🗂️</span>
+      <span><b>Teaching Plan</b><small>Лицей НИУ ВШЭ · teacher only</small></span>
+    </a>
   </div>
+  <script type="module">
+    // show the plan link to the teacher only: a local copy, or a non-anonymous Firebase sign-in on this site.
+    // It only reads the sign-in; it never signs anyone in or sends answers.
+    const show = () => { document.getElementById('planLink').hidden = false; };
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) show();
+    else if (location.hostname === 'khurodza.github.io') {
+      const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      const [app, auth] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]);
+      const a = app.initializeApp({ apiKey: 'AIzaSyAHX47UEkMuLtZS4LrxIKiFQtThG4beysQ',
+        authDomain: 'english-classes-37405.firebaseapp.com', projectId: 'english-classes-37405',
+        appId: '1:229340805566:web:df26380fbf8de9f152a1ef' });
+      const au = auth.getAuth(a);
+      await au.authStateReady();
+      if (au.currentUser && !au.currentUser.isAnonymous) show();
+    }
+  </script>
 
   <!-- ── NEWEST LESSON GOES FIRST ─────────────────────────────────────────
        Copy the top .lesson-card block, paste it above it, and update:
