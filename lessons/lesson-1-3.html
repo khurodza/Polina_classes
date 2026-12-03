@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1.3 – Studying Abroad · Two Views and the Brainstorm</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .tab-btn:nth-child(2).active { background: var(--blue); border-color: var(--blue); }
+    .tab-btn:nth-child(3).active { background: var(--rose); border-color: var(--rose); }
+    .tab-btn:nth-child(4).active { background: var(--accent-dk); border-color: var(--accent-dk); }
+    .tab-btn:nth-child(5).active { background: var(--blue); border-color: var(--blue); }
+    .tab-btn:nth-child(6).active { background: var(--rose); border-color: var(--rose); }
+    .tab-btn:nth-child(7).active { background: var(--accent-dk); border-color: var(--accent-dk); }
+    .tab-btn:nth-child(8).active { background: var(--green); border-color: var(--green); }
+
+
+    .instr { margin: 10px 0 12px; font-size: 1rem; line-height: 1.7; }
+    .orig-instr { font-weight: 600; border-left: 3px solid var(--border); padding-left: 14px; margin: 0 0 16px; line-height: 1.7; font-size: .98rem; }
+    .demo-note { font-size: .86rem; color: #3E6C9F; background: rgba(95,142,196,.10); border-radius: 8px; padding: 7px 12px; margin: 0 0 16px; line-height: 1.55; }
+    .task-num { display: inline-block; font-weight: 700; color: var(--accent-dk); background: rgba(201,160,48,.15); padding: 3px 12px; border-radius: 99px; font-size: .85rem; margin-bottom: 10px; }
+    .extra-badge { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #5B45B0; background: #F1ECFD; border: 1px dashed #9B7BE6; padding: 2px 10px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+
+    .exam-select { font: inherit; font-weight: 600; padding: 6px 10px; border-radius: 10px; border: 2px dashed rgba(212,87,42,.5); background: #fff; color: var(--text); max-width: 100%; cursor: pointer; }
+    .exam-select.filled { border-style: solid; border-color: var(--blue); background: #EAF2FB; }
+    .exam-select:focus, .blank:focus { outline: 2px solid rgba(212,87,42,.25); border-color: var(--primary); }
+    .blank { font: inherit; font-weight: 600; width: 170px; max-width: 100%; text-align: center; padding: 4px 10px; border-radius: 10px; border: 2px dashed rgba(212,87,42,.5); background: #fff; color: var(--text); }
+    .blank.short { width: 90px; } .blank.long { width: 100%; text-align: left; margin-top: 6px; }
+    .blank::placeholder { color: #B9AC97; font-weight: 400; }
+    .ans.correct { border: 2px solid var(--green) !important; color: #3F6B2C; background: rgba(91,140,69,.14) !important; }
+    .ans.wrong { border: 2px solid var(--red) !important; color: var(--red); background: rgba(200,64,64,.06) !important; }
+    .ans:disabled { opacity: 1; cursor: default; }
+    .key { display: inline-block; line-height: 1.5; margin-left: 6px; font-size: .86rem; font-weight: 700; color: #3E6C9F; background: rgba(95,142,196,.14); padding: 2px 9px; border-radius: 6px; }
+
+    /* one-choice options (radio cards) */
+    .opts { display: grid; gap: 8px; border: 2px dashed transparent; border-radius: 14px; padding: 4px; }
+    .opts label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 10px 14px; cursor: pointer; line-height: 1.6; }
+    .opts label:hover { border-color: var(--blue); }
+    .opts input { margin-top: 5px; accent-color: var(--blue); flex-shrink: 0; }
+    .opts label b { color: var(--rose); min-width: 18px; }
+    .opts.correct, .opts.wrong { background: none !important; }
+    .opts.correct { border-color: var(--green) !important; }
+    .opts.wrong { border-color: var(--red) !important; }
+    .opts label.is-key { border-color: var(--green); background: rgba(91,140,69,.10); }
+    .opts label.is-bad { border-color: var(--red); background: rgba(200,64,64,.06); }
+    .opts.ans:disabled, .quiz.checked .opts label { cursor: default; }
+
+    .passage-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+    .passage-box p { margin-bottom: 12px; line-height: 1.75; } .passage-box p:last-child { margin-bottom: 0; }
+    .passage-box h4 { font-family: 'Fraunces', Georgia, serif; text-align: center; font-size: 1.15rem; margin-bottom: 10px; }
+    .gap-passage p { line-height: 2.5; }
+    .gn { font-weight: 700; color: var(--primary); font-size: .85rem; margin: 0 3px 0 2px; }
+    .stem { font-weight: 700; color: var(--accent-dk); font-size: .88rem; letter-spacing: .03em; }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px dashed var(--border); line-height: 1.6; }
+    .row:last-of-type { border-bottom: none; }
+    .row-n { font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: var(--primary); min-width: 22px; }
+    .row-q { flex: 1 1 280px; }
+
+    .quiz-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .q-result { font-weight: 700; }
+    .q-result.full { color: var(--green); } .q-result.part { color: var(--accent-dk); } .q-result.zero { color: var(--red); }
+    .after-check { display: none; margin-top: 14px; }
+    .quiz.checked .after-check { display: block; }
+    .why { margin-top: 6px; padding: 14px 18px 12px; background: rgba(91,140,69,.07); border: 1px solid rgba(91,140,69,.35); border-left: 5px solid var(--green); border-radius: var(--radius); line-height: 1.7; }
+    .why-h { font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: var(--green); font-size: 1.05rem; margin-bottom: 6px; }
+    .why ul { margin: 0 0 0 20px; } .why li { margin-bottom: 4px; }
+
+    .progress-wrap { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 0 12px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 7px; font-weight: 600; font-size: .92rem; }
+    .progress-top span { color: var(--primary); }
+    .progress-bar { height: 9px; border-radius: 99px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent-dk)); transition: width .3s ease; }
+
+    /* timers */
+    .timer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; padding: 10px 14px; border-radius: 14px; background: rgba(95,142,196,.08); border: 2px solid rgba(95,142,196,.35); }
+    .timer .tm-label { font-weight: 700; color: #3E6C9F; }
+    .timer .tm-clock { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 70px; }
+    .timer .btn { padding: 6px 16px; }
+    .timer.running { border-color: var(--blue); background: rgba(95,142,196,.14); }
+    .timer.over { border-color: var(--red); background: rgba(200,64,64,.06); }
+    .timer.over .tm-clock { color: var(--red); }
+    .timer .tm-msg { font-weight: 700; color: var(--red); }
+
+    /* speaking card */
+    .scard { background: #fff; border: 2px solid rgba(196,122,150,.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(44,32,16,.06); line-height: 1.65; }
+    .scard h4 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; margin-bottom: 6px; }
+    .scard ol { margin: 6px 0 0 20px; line-height: 1.8; font-weight: 600; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .fact { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 99px; font-size: .86rem; font-weight: 700; color: #fff; background: var(--primary); }
+    .fact:nth-child(4n+2) { background: var(--blue); } .fact:nth-child(4n+3) { background: var(--rose); } .fact:nth-child(4n+4) { background: var(--green); }
+    .plan-row { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+    .plan-row b { min-width: 70px; color: var(--rose); }
+    .plan-row input { flex: 1; min-width: 0; font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--border); background: #fff; }
+    .plan-row input:focus { outline: none; border-color: var(--rose); }
+    .phrases { columns: 2 260px; margin: 4px 0 0 18px; line-height: 1.8; }
+    .phrases i { color: var(--muted); font-style: normal; }
+
+    .check-list { list-style: none; }
+    .check-list li { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .check-list li:last-child { border-bottom: none; }
+    .check-list label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.55; }
+    .check-list input { width: 22px; height: 22px; accent-color: var(--green); flex-shrink: 0; margin-top: 1px; }
+    .check-list li.done span.t { color: var(--green); text-decoration: line-through; }
+
+    /* the essay */
+    .task-box { background: #fff; border: 2px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.7; }
+    .task-box .prompt { font-weight: 700; font-size: 1.05rem; margin: 6px 0; }
+    .task-box ul { margin: 6px 0 0 20px; }
+    .task-box .hl { background: rgba(201,160,48,.30); border-radius: 4px; padding: 0 3px; }
+    .official { background: rgba(95,142,196,.07); border: 2px solid rgba(95,142,196,.35); border-radius: 12px; padding: 12px 16px; margin: 12px 0; line-height: 1.65; font-size: .95rem; }
+    .official .of-h { font-weight: 800; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #3E6C9F; margin-bottom: 4px; }
+    .essay { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; line-height: 1.9; font-size: 1.02rem; box-shadow: 0 2px 10px rgba(44,32,16,.05); margin-bottom: 14px; }
+    .essay p { margin-bottom: 12px; } .essay p:last-child { margin-bottom: 0; }
+    .job { border-radius: 4px; padding: 1px 3px; }
+    .job.j1 { background: rgba(201,160,48,.28); } .job.j2 { background: rgba(95,142,196,.22); }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; margin: 0 0 10px; }
+    .legend span { display: inline-flex; gap: 6px; align-items: center; }
+    .legend i { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
+    .plan-map { width: 100%; border-collapse: collapse; font-size: .94rem; margin-top: 6px; }
+    .plan-map th, .plan-map td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; background: #fff; line-height: 1.55; }
+    .plan-map th { background: rgba(196,122,150,.10); }
+    .tbl-wrap { overflow-x: auto; }
+    .tcard { background: #FFFDF6; border: 2px solid rgba(201,160,48,.55); border-radius: 16px; padding: 14px 18px; line-height: 1.8; }
+    .tcard h4 { font-family: 'Fraunces', Georgia, serif; color: var(--accent-dk); margin-bottom: 4px; }
+    .tcard ul { margin: 0 0 0 20px; }
+    .tcard .note { font-size: .9rem; color: var(--muted); }
+
+    details.reading { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+    details.reading summary { cursor: pointer; padding: 11px 16px; font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: var(--rose); }
+    .rd-body { padding: 0 18px 14px; line-height: 1.75; }
+    .rd-body p { margin-bottom: 10px; } .rd-body ul, .rd-body ol { margin: 0 0 10px 22px; }
+    .rd-ex { background: rgba(196,122,150,.08); border-radius: 10px; padding: 8px 12px; font-size: .95rem; }
+    .rd-box { border: 2px solid var(--border); border-radius: 12px; padding: 10px 14px; margin: 8px 0 12px; }
+    .appl { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+    .appl .a-txt { font-style: italic; line-height: 1.7; margin-bottom: 6px; }
+    .appl .row { padding: 6px 0; }
+    .topic-h { font-weight: 700; margin: 16px 0 8px; line-height: 1.6; }
+    .word-box { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; margin: 10px 0 14px; border: 2px dashed rgba(201,160,48,.55); border-radius: 14px; background: rgba(201,160,48,.07); }
+    .word-box span { font-weight: 700; padding: 4px 13px; border-radius: 99px; background: #fff; border: 2px solid var(--border); }
+    .dm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; }
+    .dm-grid .row { border-bottom: none; padding: 4px 0; }
+    .forum { display: grid; gap: 10px; }
+    .post { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; line-height: 1.7; }
+    .post .who { font-weight: 800; color: var(--rose); } .post .who small { color: var(--muted); font-weight: 600; }
+    .post u { text-decoration-color: var(--primary); text-decoration-thickness: 2px; }
+    audio.au, video.vd { width: 100%; margin: 4px 0 6px; border-radius: 12px; }
+    video.vd { background: #000; max-height: 420px; }
+    .free-write { min-height: 110px; }
+    .wc-line { font-size: .9rem; font-weight: 700; color: var(--muted); margin: 4px 0 0; }
+    .wc-line.ok { color: var(--green); } .wc-line.off { color: var(--accent-dk); }
+    .hw-list { list-style: none; }
+    .hw-list li { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+    .hw-list li:last-child { border-bottom: none; }
+    .hw-list label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.55; }
+    .hw-list input { width: 22px; height: 22px; accent-color: var(--green); flex-shrink: 0; margin-top: 1px; }
+    .hw-list li.done span.t { color: var(--green); text-decoration: line-through; }
+    .book { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; color: var(--rose); background: rgba(196,122,150,.12); padding: 4px 12px; border-radius: 99px; margin-top: 6px; }
+    .zt { width: 100%; border-collapse: collapse; }
+    .zt td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; background: #fff; }
+    .zt td:first-child { width: 34%; font-weight: 600; line-height: 1.55; }
+    .zt textarea { min-height: 70px; width: 100%; }
+    .log { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    .log th, .log td { border: 1px solid var(--border); padding: 6px; background: #fff; }
+    .log th { background: rgba(201,160,48,.14); text-align: left; }
+    .log input { width: 100%; min-width: 90px; font: inherit; border: 0; padding: 4px; background: transparent; }
+    .log input:focus { outline: 2px solid rgba(212,87,42,.25); }
+
+    /* teacher-only: shown only to the signed-in teacher (html.teacher) or inside teacher.html (html.watching) */
+    .teacher-only { display: none; }
+    html.watching .teacher-only, html.teacher .teacher-only { display: block; margin: 0 0 16px; background: #FDEAF2; border: 2px dashed #D9628F; border-radius: var(--radius); padding: 12px 16px; line-height: 1.7; }
+    .teacher-only .to-label { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #B0416C; margin-bottom: 6px; }
+    .teacher-only b { color: #9A3F64; } .teacher-only ul, .teacher-only ol { margin: 4px 0 8px 18px; }
+    .teacher-only.notes h4 { font-family: 'Fraunces', Georgia, serif; color: #9A3F64; margin: 14px 0 4px; } .teacher-only p { margin: 0 0 8px; }
+
+    /* ── friendlier gaps (Lesson 1.2 design) ─────────────────────── */
+    .blank { border: 0; border-bottom: 2.5px solid #E2A882; background: #FFF4EA; border-radius: 9px 9px 3px 3px; text-align: left; padding: 3px 10px; width: 9ch; min-width: 9ch; transition: background .15s, box-shadow .15s, border-color .15s; }
+    .blank.short { width: 6ch; min-width: 6ch; } .blank.long { width: 100%; min-width: 0; }
+    .blank:focus { outline: none; background: #fff; border-bottom-color: var(--blue); box-shadow: 0 0 0 3px rgba(95,142,196,.18); }
+    .blank.ans.correct { border: 0 !important; border-bottom: 2.5px solid var(--green) !important; }
+    .blank.ans.wrong { border: 0 !important; border-bottom: 2.5px solid var(--red) !important; text-decoration: line-through; text-decoration-color: rgba(200,64,64,.6); }
+    .gn { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 99px; background: var(--primary); color: #fff; font-size: .72rem; vertical-align: 2px; margin: 0 4px 0 2px; }
+    .stem { display: inline-block; background: rgba(201,160,48,.16); color: #8A6A12; border-radius: 6px; padding: 0 7px; font-size: .74rem; vertical-align: 2px; margin-right: 3px; }
+    .exam-select { appearance: none; -webkit-appearance: none; border: 2px solid #E8DAC6; background: #FFF4EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B5836A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center; padding: 6px 32px 6px 12px; border-radius: 12px; }
+    .exam-select.filled { border-style: solid; border-color: var(--blue); background-color: #EAF2FB; }
+    /* tap-to-choose buttons that replace short dropdowns (the hidden select keeps the answer) */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; padding-left: 32px; margin-top: 2px; }
+    .chips.solo { flex-basis: auto; padding-left: 0; margin-top: 0; }
+    .chip { font: inherit; font-weight: 600; font-size: .95rem; border: 2px solid var(--border); background: #fff; color: var(--text); border-radius: 99px; padding: 6px 15px; cursor: pointer; line-height: 1.35; text-align: left; transition: transform .12s, border-color .12s, background .12s; }
+    .chip:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .quiz.checked .chip { cursor: default; opacity: .5; transform: none; }
+    .quiz.checked .chip.on, .quiz.checked .chip.key { opacity: 1; }
+    .chip.on.ok { background: var(--green); border-color: var(--green); }
+    .chip.on.no { background: var(--red); border-color: var(--red); text-decoration: line-through; }
+    .chip.key:not(.on) { border-color: var(--green); color: #3F6B2C; background: rgba(91,140,69,.12); }
+    .slot { display: inline-block; min-width: 7ch; padding: 0 9px; margin: 0 2px; text-align: center; font-weight: 700; color: #2F5F93; background: #FFF4EA; border-bottom: 2.5px solid #E2A882; border-radius: 9px 9px 3px 3px; transition: background .15s; }
+    .slot.empty { color: #C9B39A; } .slot.filled { background: #EAF2FB; border-bottom-color: var(--blue); }
+    .slot.correct { background: rgba(91,140,69,.16); border-bottom-color: var(--green); color: #3F6B2C; }
+    .slot.wrong { background: rgba(200,64,64,.08); border-bottom-color: var(--red); color: var(--red); }
+    .slot select { display: none; }
+
+    /* ── card quiz: one sentence at a time ───────────────────────── */
+    .card-quiz > .row, .card-quiz > .quiz-foot { display: none; }
+    .card-quiz .key { display: none; }
+    .cq-stage { background: linear-gradient(140deg, #EEF4FB 0%, #FFF3E2 100%); border: 2px solid rgba(95,142,196,.35); border-radius: 24px; padding: 18px 22px 22px; box-shadow: 0 10px 30px rgba(44,32,16,.08); }
+    .cq-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; color: #3E6C9F; font-size: .9rem; margin-bottom: 12px; }
+    .cq-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .cq-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(95,142,196,.22); }
+    .cq-dots i.now { background: var(--blue); transform: scale(1.3); } .cq-dots i.ok { background: var(--green); } .cq-dots i.no { background: var(--red); }
+    .cq-stage .row { display: block !important; border: 0; padding: 0; animation: wuIn .4s cubic-bezier(.2,.8,.2,1); }
+    .cq-stage .row-n { display: none; }
+    .cq-label { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .cq-wrong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; padding: 12px 16px; background: #fff; border-radius: 14px; border-left: 5px solid var(--accent-dk); }
+    .cq-stage .blank.long { font-size: 1.05rem; padding: 10px 12px; }
+    .cq-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .cq-res { margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px 16px; line-height: 1.65; animation: wuIn .3s ease; }
+    .cq-res .v { font-weight: 800; margin-bottom: 4px; } .cq-res .v.ok { color: var(--green); } .cq-res .v.no { color: var(--red); }
+    .cq-res .better { font-weight: 700; color: #3F6B2C; }
+    .cq-sum { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; margin: 4px 0 10px; }
+    .cq-list { list-style: none; display: grid; gap: 6px; margin: 0 0 14px; }
+    .cq-list li { background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.5; font-size: .93rem; }
+    /* ── warm-up deck: one fact at a time ────────────────────────── */
+    .wu-fact { display: none; }
+    .wu-stage { position: relative; background: linear-gradient(140deg, #FFF3E2 0%, #FDEAF2 100%); border: 2px solid rgba(196,122,150,.35); border-radius: 24px; padding: 20px 22px 24px; text-align: center; box-shadow: 0 10px 30px rgba(44,32,16,.10); overflow: hidden; }
+    .wu-stage::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.45); }
+    .wu-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; color: var(--rose); font-size: .9rem; margin-bottom: 6px; }
+    .wu-dots { display: flex; gap: 6px; }
+    .wu-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(196,122,150,.25); }
+    .wu-dots i.now { background: var(--rose); transform: scale(1.25); }
+    .wu-dots i.ok { background: var(--green); } .wu-dots i.no { background: var(--red); }
+    .wu-card { position: relative; z-index: 1; animation: wuIn .45s cubic-bezier(.2,.8,.2,1); }
+    @keyframes wuIn { from { opacity: 0; transform: translateX(46px) rotate(2deg); } to { opacity: 1; transform: none; } }
+    .wu-flagbig { font-size: 3.6rem; line-height: 1; margin: 8px 0 2px; }
+    .wu-place { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .wu-say { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.45; margin: 12px auto 18px; max-width: 30ch; }
+    .wu-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .wu-btn { font: inherit; font-weight: 800; font-size: 1.05rem; border: 0; border-radius: 16px; padding: 12px 30px; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.15); transition: transform .1s; }
+    .wu-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+    .wu-btn.t { background: var(--green); } .wu-btn.f { background: var(--red); }
+    .wu-res { margin: 4px auto 0; max-width: 34rem; background: #fff; border-radius: 16px; padding: 14px 18px; text-align: left; line-height: 1.65; animation: wuIn .35s ease; }
+    .wu-res .v { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+    .wu-res .v.ok { color: var(--green); } .wu-res .v.no { color: var(--red); }
+    .wu-next { margin-top: 16px; }
+    .wu-sum { font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; margin: 10px 0 4px; }
+    .wu-list { list-style: none; text-align: left; max-width: 34rem; margin: 12px auto 16px; display: grid; gap: 6px; }
+    .wu-list li { background: #fff; border-radius: 12px; padding: 8px 12px; line-height: 1.5; font-size: .93rem; }
+    /* ── Lesson 1.3 additions ─────────────────────────────────────── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .two-col ul { margin: 4px 0 0 18px; line-height: 1.65; font-size: .95rem; }
+    .col-h { font-weight: 800; font-size: .9rem; padding: 6px 12px; border-radius: 10px 10px 0 0; margin-bottom: 6px; }
+    .col-h.plus { background: rgba(91,140,69,.14); color: #3F6B2C; } .col-h.minus { background: rgba(200,64,64,.10); color: #A33A3A; }
+    .cell { display: block; width: 100%; font: inherit; padding: 7px 10px; margin-bottom: 6px; border: 0; border-bottom: 2px solid #E8DAC6; border-radius: 8px 8px 2px 2px; background: #FFF9F2; }
+    .cell:focus { outline: none; background: #fff; border-bottom-color: var(--blue); box-shadow: 0 0 0 3px rgba(95,142,196,.15); }
+    .cell[data-k$="-v1"], .cell[data-k$="-v2"] { font-weight: 700; background: #FFF1DF; }
+    .hw-topic { margin-bottom: 18px; }
+    .copy-view { margin-top: 8px; background: #fff; border: 1px dashed var(--border); border-radius: 12px; padding: 10px 14px; line-height: 1.8; min-height: 44px; }
+    .copy-view:empty { display: none; }
+    .copy-view mark { background: rgba(255,176,32,.45); border-radius: 4px; padding: 0 3px; font-weight: 700; }
+    .copy-view .cv-count { display: block; margin-top: 6px; font-size: .88rem; font-weight: 700; color: var(--muted); }
+    .copy-view .cv-count.ok { color: var(--green); } .copy-view .cv-count.off { color: var(--accent-dk); }
+    .tcard.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-bottom: 12px; }
+    .tcard.rules ul { font-size: .93rem; line-height: 1.6; }
+    .verb-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .verb-lists > div { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: .9rem; line-height: 1.65; }
+    .vl-h { font-weight: 800; color: var(--rose); margin-bottom: 2px; }
+    .step-now, .step-later { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 99px; margin-right: 6px; vertical-align: 1px; }
+    .step-now { background: rgba(91,140,69,.16); color: #3F6B2C; } .step-later { background: rgba(95,142,196,.16); color: #3E6C9F; }
+    /* text gaps: the choices pop up under the gap */
+    .slot.has-pop { position: relative; cursor: pointer; }
+    .slot.has-pop:hover { background-color: #EAF2FB; }
+    .slot.has-pop.empty::after { content: " ▾"; font-size: .75em; color: #C9B39A; }
+    .slot.open { box-shadow: 0 0 0 3px rgba(95,142,196,.25); }
+    .chips.pop { display: none; position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 25; flex-wrap: nowrap; flex-basis: auto; width: max-content; max-width: 92vw; padding: 8px; margin: 0; gap: 6px; background: #fff; border: 2px solid var(--blue); border-radius: 14px; box-shadow: 0 10px 28px rgba(44,32,16,.18); line-height: 1.3; font-weight: 600; }
+    .slot.open .chips.pop { display: flex; }
+    .chips.pop .chip { font-size: .92rem; padding: 6px 13px; white-space: nowrap; }
+    .gap-passage p { line-height: 2.7; }
+    /* paraphrase cards (Задание 4) */
+    .para-card { background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 14px 18px 14px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(44,32,16,.05); }
+    .para-n { font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--rose); }
+    .passage-box.para-s { border: 0; background: none; padding: 8px 0 2px; }
+    .para-s p { font-family: 'Fraunces', Georgia, serif; font-size: 1.32rem; line-height: 2.9; margin: 0; }
+    .para-n { margin-bottom: 8px; }
+    .para-s .slot { min-width: 0; margin: 0 1px; }
+    .para-s .slot.empty { color: #8A6A12; background: rgba(201,160,48,.22); border-bottom: 2.5px dashed #C9A030; }
+    .para-s .slot.empty::after { color: #B08A2A; }
+    .para-s .slot.filled::before { content: attr(data-orig); position: absolute; top: -1.35em; left: 50%; transform: translateX(-50%); font: 600 .66rem 'DM Sans', system-ui, sans-serif; color: var(--muted); text-decoration: line-through; white-space: nowrap; }
+    .para-s .chips.pop { font-family: 'DM Sans', system-ui, sans-serif; }
+    .para-s .chips.pop .chip { font-family: 'DM Sans', system-ui, sans-serif; font-size: .95rem; }
+    .para-out { margin-top: 6px; padding: 9px 14px; border-radius: 12px; background: #FAF6EE; color: var(--muted); line-height: 1.6; }
+    .para-out i { font-style: normal; background: rgba(201,160,48,.18); border-radius: 4px; padding: 0 3px; }
+    .para-out b { color: #2F5F93; }
+    .para-out.done { background: rgba(91,140,69,.10); color: var(--text); }
+    .para-out .po-h { font-weight: 800; font-size: .82rem; letter-spacing: .03em; color: inherit; margin-right: 4px; }
+    /* would-you-rather deck */
+    .wr-card { display: none; }
+    .wr-stage { position: relative; background: linear-gradient(140deg, #EEF4FB 0%, #FDEAF2 100%); border: 2px solid rgba(196,122,150,.35); border-radius: 24px; padding: 20px 22px 24px; text-align: center; box-shadow: 0 10px 30px rgba(44,32,16,.10); overflow: hidden; }
+    .wr-q { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; margin: 6px 0 14px; }
+    .wr-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+    .wr-or { align-self: center; font-weight: 800; color: var(--muted); }
+    .wr-opt { font: inherit; border: 3px solid transparent; background: #fff; border-radius: 20px; padding: 16px 12px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.08); transition: transform .12s, border-color .12s; }
+    .wr-opt:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .wr-opt .em { display: block; font-size: 2.8rem; line-height: 1.1; margin-bottom: 6px; }
+    .wr-opt .tx { font-weight: 700; line-height: 1.35; }
+    .wr-opt.on { border-color: var(--rose); background: #FFF6FA; }
+    .wr-opt[disabled] { cursor: default; transform: none; }
+    .wr-opt[disabled]:not(.on) { opacity: .55; }
+    .wr-say { margin: 12px auto 0; font-weight: 700; color: var(--rose); }
+    @media (max-width: 560px) { .two-col, .tcard.rules, .verb-lists { grid-template-columns: 1fr; } .wr-pair { grid-template-columns: 1fr; } .wr-or { display: none; } }
+    @media (max-width: 560px) { .passage-box, .essay { padding: 14px; } .wu-say { font-size: 1.15rem; } .chips { padding-left: 0; } .phrases { columns: 1; } .plan-row { flex-wrap: wrap; } .zt td { display: block; width: 100% !important; } }
+  </style>
+<script src="../sync.js"></script>
+<script src="../decks.js"></script>
+<script>
+  // opened from the folder on the teacher's computer: show the teacher-only notes, the keys and every extra
+  if (location.protocol === 'file:') {
+    document.documentElement.classList.add('teacher');
+    document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-extra]').forEach(e => e.classList.add('unlocked')));
+  }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Lesson 1.3 — Studying abroad · Two views and the brainstorm</h1>
+  <a class="back-link" href="../index.html">← All Lessons</a>
+</header>
+
+<div class="container">
+
+  <div class="lesson-meta">
+    <h2>Лицей НИУ ВШЭ · вступительные испытания в 10 класс · Gateway B2, Unit 1 «Make the grade»</h2>
+    <p>📅 3 December 2026 &nbsp;·&nbsp; Lesson 1.3 &nbsp;·&nbsp; would you rather…? · your introduction, checked for copying · studying abroad: a listening · <b>gerunds and infinitives</b> · the monologue “Studying abroad” · grammar test · <b>two views and the brainstorm</b></p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <div>Blocks checked: <span id="pgCount">0 / 0</span></div>
+      <div>Points today: <span id="pgScore">0 / 0</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pgFill"></div></div>
+  </div>
+
+  <details class="teacher-only to-plan">
+    <summary class="to-label" style="cursor:pointer">👩‍🏫 Teacher only · Lesson 1.3 plan · 90 min (tap to open / close)</summary>
+    <p><b>The thread:</b> a “Would you rather…?” game about real schools, answered with <i>I’d rather… / I’d prefer to…</i> → her introduction from home, run through a copy detector (К1 wants a paraphrase) and a quick deck 1 check → two British students on a year at school abroad: what they gained and what was hard → the grammar hidden in their sentences: gerunds and infinitives, then the same patterns in essay sentences about phones → a monologue on studying abroad → Задание 3 on verb patterns → the main body of the essay: two views, two or three reasons each, found fast, in her own words.</p>
+    <ul>
+      <li><b>0–5 · 🎲 Warm-up:</b> five “Would you rather…?” cards, each with a real school behind it; she answers aloud with <i>I’d rather… because…</i> (4) → the frames, noticed (1).</li>
+      <li><b>5–10 · 🔁 Review:</b> her homework introduction through the copy detector, one fix (3) → deck 1: eight words from definitions (2).</li>
+      <li><b>10–20 · 🎧 Listening:</b> two lists, advantages / disadvantages (2) → listen once: which of her ideas come up (3) → again: Poppy, Harry or Both (3) → the essay notes: what they gained, what was hard (2).</li>
+      <li><b>20–37 · 📗 Gerunds &amp; infinitives:</b> the nine rules from the sentences she has just heard (3) → right or wrong, one card at a time (5) → into the essay: <i>-ing</i> subjects and <i>allow / prevent / make</i> (5) → the book’s typical errors, eight items (4).</li>
+      <li><b>37–47 · 🎤 Speaking:</b> the preference frames + Ex. 6 (2) → 1.5 min plan → 2 min talk “Studying abroad” → self-check and your one comment (3).</li>
+      <li><b>47–60 · 📝 Задание 3:</b> 10 gaps, 8 min on the timer → check and the green box (5).</li>
+      <li><b>60–90 · ✍️ Two views:</b> the official main body (3) → the book’s method, adapted (3) → card T2 + Зад. 4, paraphrase (6) → phones: her two columns in 3 min, then sort eight arguments (8) → uniform: two columns in 3 min, compare (5) → the opinion sentence for the conclusion: Зад. 1 and 3, her own sentence (5).</li>
+      <li><b>Homework:</b> open the tab together in the last minute.</li>
+    </ul>
+    <p><b>Extras</b> (violet “Extra” badge): hidden from her until you press <b>Open for the student</b> in the live view of teacher.html. Opened here from the folder, you see them all: “Critical thinkers” (SB p. 12), the language-focus text and “New kid at school?” (SB p. 13), Ex. 5 (make it true for you), the forum reading (in Lesson 1.2), Developing speaking with track 4 and the “Would you rather” questions (SB p. 14), Зад. 2 of Ch. 4, the other twelve items of Ch. 9 Зад. 7 and the recorded monologue.</p>
+  </details>
+
+  <details class="teacher-only notes">
+    <summary class="to-label" style="cursor:pointer">👩‍🏫 Teacher only · Lesson notes: what this lesson is for, the key and the traps (tap to open / close)</summary>
+
+    <h4>1 · What this lesson is for</h4>
+    <p>Lesson 1.2 taught the introduction. This lesson prepares the <b>main body</b>: the two paragraphs that, in the official 2026 plan, carry “Point of view 1 + 1 or 2 reasons to support it” and “Point of view 2 + 1 or 2 reasons to support it”. Before she can write them (Lesson 2.1, Ch. 5), she needs the raw material: for any topic, two opposite views and two or three reasons for each, found fast and written in her own words. That is the whole aim: <b>“She finds 2–3 reasons for each side fast, and paraphrases the prompt.”</b> The К1 wording she must meet is quoted on the page: «В основной части даны полные аргументы в поддержку обеих точек зрения, приведены релевантные примеры», and its other side, К1 = 1 if «рассмотрена только одна из предложенных точек зрения» or «мнение автора отсутствует/ сформулировано неясно».</p>
+    <p><b>The book, adapted.</b> «Хочу в Лицей!» Ch. 4 (pp. 15–22) is called “формулирование собственного мнения”: its method is two opposite views → 2–3 arguments for each → choose the side that is easier to prove → write the opinion statement. The first two steps are exactly what the 2026 main body needs, so they are taught as they are, with the book’s own masterclass table. The last two steps belong, in the official plan, to the <b>conclusion</b> (“summarise the main points of your essay and state your opinion”), so on the page she still picks a side and writes her opinion sentence, but it is labelled “for the conclusion”. The page never shows the book’s own essay plans (Ch. 2), and Зад. 3’s topics, printed in the old “Do you agree or disagree?” form, are given in the 2026 form. One practical point to say aloud: in the 2026 essay the stronger side is not the only one she writes about; she has to argue <b>both</b> columns well, and only then say which one convinces her.</p>
+    <p><b>Gateway.</b> Grammar in context 2 (SB pp. 12–13): gerunds and infinitives 1. It is the grammar of reasons: <i>Banning phones would…</i>, <i>Phones allow pupils to…</i>, <i>A ban prevents pupils from…</i>. Book Ch. 9 §4 adds the three errors applicants make most (<i>would like stating</i>, <i>practise to speak</i>, <i>let them to make</i>). The Listening (track 3) is the source of today’s grammar: SB Ex. 1 in the grammar tab sorts the very sentences she heard.</p>
+    <p><b>The one idea to leave her with:</b> before writing, two columns. A reason is a sentence that answers “why?”, not a repeat of the view.</p>
+
+    <h4>1a · The warm-up</h4>
+    <p>Five “Would you rather…?” cards, not scored. She chooses and answers aloud with a reason, using <i>I’d rather + base</i> or <i>I’d prefer to + base</i>: both patterns come back in the grammar and the speaking tabs (Speaking bank, SB p. 14). Every school on the cards is real: <b>Kimbolton School</b> (Cambridgeshire) is in Kimbolton Castle, where Catherine of Aragon spent her last years; <b>boat schools</b> in Bangladesh (the charity Shidhulai Swanirvar Sangstha, since 2002) collect children by boat in the flood season and teach on board; Danish <b>forest kindergartens</b> (<i>skovbørnehaver</i>) keep children outdoors all day in any weather; Australia’s <b>School of the Air</b> (from 1951, Alice Springs) taught children on remote farms by two-way radio, now online; <b>Eton College</b> pupils wear tailcoats; at <b>Summerhill</b> (Suffolk, founded by A. S. Neill in 1921) lessons are optional. Card 4 (a year abroad) points to today’s listening; card 5 (alone or in a group) is her homework topic from Lesson 1.2: “Keep your reason, you will need it.”</p>
+
+    <h4>2 · Review</h4>
+    <p><b>The copy detector.</b> If she did the homework on this device, her introduction for “Studying alone is more efficient than studying in a group…” appears in the box already; if not, she types or pastes it. The page highlights every key word of the task she reused (<i>study / studying, alone, efficient, group</i>). The point is К1: «исходное утверждение не перифразировано» costs a point. She rewrites the highlighted words only: <i>studying → learning, working; alone → on your own, independently; efficient → effective, productive; in a group → with classmates, together</i>. Some repetition is natural in a 200-word essay; what costs the point is the task copied as a sentence. Your marking of the homework: look for the task copied, an opinion in the introduction (not in the plan), contractions.</p>
+    <p><b>Deck 1 quiz</b> (typed, first letter given): 1 tuition fees · 2 degree · 3 undergraduate · 4 student loan · 5 campus · 6 continuous assessment · 7 attend · 8 make progress. Lesson 1.2 practised the other half of the deck, so between the two lessons she has used all of it. Traps: <i>attend school</i>, no <i>to</i>; <i>make</i>, not <i>do</i>, progress.</p>
+
+    <h4>3 · Listening: the key and the essay notes</h4>
+    <p>SB p. 12, track 3 (4 min): a radio chat with Poppy (a year at a secondary school in France) and Harry (Switzerland, the German-speaking part). Ex. 3 key (Teacher’s Book): 1 Both · 2 Harry · 3 Poppy · 4 Both · 5 Poppy · 6 Poppy · 7 Poppy · 8 Poppy · 9 Harry. Traps: 1 is Both because they say “Yes!” together; 4 Harry says it and Poppy agrees (“Yes, I agree. Knowing the language before definitely helps”); 9 is Harry’s “lots of things that I needed to study that I hadn’t studied in my school in Switzerland”.</p>
+    <p>The notes are the essay’s point. <b>Gained:</b> a foreign language; new food, music, cultures; independence (her own washing, cooking, shopping); knowing what to study at university (Harry’s vocational school); seeing how much parents do, helping with chores. <b>Hard:</b> no German → no friends at first; loneliness and homesickness; the cost (flights, living costs, Switzerland is expensive); coming back to exams and essays and topics he had missed. Two columns from one recording: that is what she does with the phones topic at the end.</p>
+
+    <h4>4 · Gerunds and infinitives: the key</h4>
+    <p><b>Ex. 1</b> (the rules, from the Teacher’s Book): 1 a (subject) · 2 g (after an adjective) · 3 d (verbs of liking) · 4 f (purpose) · 5 c (after a preposition) · 6 b (go + activity) · 7 h (too / enough / the first) · 8 e (suggest) · 9 i (need). The rule list on the dropdown follows the book’s order (a–i), as an ordered category list.</p>
+    <p><b>Ex. 2</b> (TB key): 1 correct · 2 seems <b>to find</b> · 3 avoid <b>doing</b> · 4 correct · 5 the first British student <b>to study</b> · 6 expect <b>to pass</b> · 7 suggested <b>going</b> · 8 risk <b>feeling</b> · 9 considered <b>living</b> · 10 promised <b>to help</b>. For 1 and 4 she copies the sentence as it is. For 7 the page also accepts <i>suggested that I go / should go</i> (but never <i>suggested me to go</i>: say it, it is a common Russian error).</p>
+    <p><b>Into the essay:</b> four <i>It is… to…</i> sentences turned round to start with an <i>-ing</i> subject (<i>Studying in a group is useful</i>), then six verb patterns: <i>allow students <b>to find</b></i> · <i>prevent students from <b>chatting</b></i> · <i>encourage pupils <b>to use</b></i> · <i>avoid <b>talking</b></i> · <i>want their children <b>to be</b></i> · <i>make students <b>talk</b></i>. Every one is a sentence she can use in the phones plan. The gerund subject takes a singular verb: <i>Using phones <b>is</b></i>, never <i>are</i>.</p>
+    <p><b>Book Ch. 9 §4</b> (p. 52): the three typical errors, the three verb lists and Зад. 7 (eight items in class, the other twelve as an extra; the book’s key gives only every third item, the rest are worked out). Class items: 4 stereotyping · 5 to underline · 7 to lose · 12 to become, learn, saying · 13 to receiving · 16 teach, to respect · 18 not taking · 20 working. Note: the book lists <i>make</i> among the verbs with <i>to</i> (it means <i>make up one’s mind to</i>…), and also among the bare ones; the page shows it only with the bare infinitive (<i>make sb do</i>), which is what she needs. In 13 the gap includes <i>to</i>: <i>look forward <b>to receiving</b></i>.</p>
+
+    <p><b>Grammar cards (new):</b> deck <i>gr1</i> “Grammar · Gerunds &amp; infinitives”, 38 patterns (verb + -ing · verb + to · verb + sb + to · no <i>to</i> · other patterns), at the end of the tab and on the Flashcards page. The cards test what comes after each verb, never the meaning: Learn and Test show the verb (<i>avoid + …</i>) with three endings (<i>doing / to do / do</i>; <i>from doing</i> for <i>prevent sb</i>), then a sentence from the lesson with the gap and the verb in brackets, which she types (<i>doing</i>, <i>to study</i>, <i>from chatting</i>). There is no Match mode for grammar decks: one ending fits many verbs. Homework: Learn to “mastered”, then one Test.</p>
+
+    <h4>5 · Speaking: “Studying abroad”</h4>
+    <p>ОГЭ Задание 3 format, card T9 as in Lesson 1.2. Three points: would you like to study abroad and where; what you could gain; what might be difficult. Point 2 and 3 are the two columns from the listening, so she has the content; listen for the form. First, the Speaking bank (SB p. 14): <i>prefer + -ing / to + base</i>, <i>would prefer + to</i>, <i>would rather + base</i>, <i>would rather sb + past</i>. Ex. 6 key (TB): 1 not to go · 2 speaking / to speak · 3 have, do · 4 to learn, (to) study · 5 not to leave · 6 doing, doing · 7 went. Your one comment: a reason or an example after each point, and one <i>I’d rather / I’d prefer</i> used correctly. The Developing speaking listening (track 4: five students, which one gives no reason?) is an extra: Student C (“I love football… It’s great… I really like it!”) is the model of what not to do.</p>
+
+    <h4>6 · Задание 3: the key</h4>
+    <p>A making · B to try · C exhausting · D speaking · E spend · F choose · G to join · H surprised · I have kept · J walking. Key positions: 3 1 4 2 4 1 2 1 3 2. The text is written in the demo’s style (a first-person story, four options for each gap) on today’s topic, and tests what she was taught today and in Lessons 1.1–1.2: <i>worried about</i> + -ing (preposition); <i>encourage sb to</i>; -ing / -ed adjectives (C the weeks were <i>exhausting</i>; H I was <i>surprised</i>); D <i>be used to + -ing</i> against E <i>used to + base</i> (the demo’s gap A trap, now both ways round); F <i>let + base</i> (the book’s typical error); G <i>the first… to</i>; I <i>since</i> → present perfect; J <i>miss + -ing</i>. If she mixes D and E, write the pair on the board: <i>I used to <b>spend</b></i> (a past habit) · <i>I wasn’t used to <b>speaking</b></i> (it wasn’t normal for me).</p>
+
+    <h4>7 · Two views: the key</h4>
+    <p><b>The official box:</b> 1 both views · 2 К1 can be no more than 1 · 3 before you write (in the plan), written in the conclusion.</p>
+    <p><b>Зад. 4, paraphrase</b> (the book has no key; these are the best of three): prohibited → banned · mobile phones → smartphones · at school → in the classroom · school uniform → a dress code · obligatory → compulsory · studying → learning · alone → on your own · more efficient → more effective · a group of students → classmates. Traps: <i>lonely</i> (sad) is not <i>alone</i>; <i>allowed</i> is the opposite; <i>optional</i> is the opposite of <i>compulsory</i>. Card T2 is the paraphrase bank she will add to in every lesson.</p>
+    <p><b>Sorting the phone arguments:</b> for the ban: 1, 4, 6, 7 (distraction; talking at break; cyberbullying and cheating; lost and stolen phones) · against: 2, 3, 5, 8 (emergencies; a learning tool; self-control; hard to enforce). After the sort, ask her to choose the two strongest in each column and say why: that is the homework plan.</p>
+    <p><b>Uniform, ideas to compare:</b> for: no daily choice, no competition over brands, a feeling of belonging, pupils easy to spot on trips; against: no self-expression, the cost of a special set, uncomfortable in some weather, no clear proof that it improves results.</p>
+    <p><b>Зад. 1</b> (no key in the book): topic 1 → <b>b</b> (a clear side, in new words); a copies the topic, c is clear but repeats “best friends”, d is about what friends do, not about the question. Topic 2 → <b>d</b> (a clear side, the question paraphrased: “academic fields rather than driving or cooking”); a and b copy the topic, c does not answer the question (“sciences are important” is not “rather than practical skills”). <b>Зад. 3</b> (clear or not clear): Тема 1: 1 clear · 2 clear (but “I would like to prove my opinion” says nothing: cut it) · 3 clear. Тема 2: 1 not clear (“I agree… but not at all”) · 2 clear, but it copies the topic word for word · 3 not clear (a family story, and <i>mom and dad</i> is not neutral) · 4 not clear: no opinion at all, which in 2026 means К1 = 1 («мнение автора отсутствует»). The opinion frames she should use in the conclusion: <i>In my opinion · From my point of view · Personally, I believe that · As far as I am concerned</i>. Card T5 (Lesson 2.2) builds on them.</p>
+
+    <h4>8 · Homework and the next lesson</h4>
+    <p>About 60 minutes: Ch. 4 Зад. 5, two-column tables for three topics (studying alone, separate schools for boys and girls, old friends vs new friends: the book’s topics, the last one given in the form “It is more important to keep your old friends than to make new ones”); the introduction and the full plan for <b>Mobile phones should be banned at school. However, many people think differently.</b> (two views, two reasons and an example each, her opinion marked “for the conclusion”); deck 1 again. Extras you can open: the other twelve items of Ch. 9 Зад. 7, “New kid at school?”, Зад. 2, and the recorded monologue “Studying abroad” (the weekly recording). <b>Lesson 2.1</b> (A job well done · building an argument): her phone plans first, then each reason turned into a full body paragraph (topic sentence → explanation → example, Ch. 5), with the work vocabulary and past tenses of Unit 2.</p>
+  </details>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('warm', this)">🎲 Warm-up</button>
+    <button class="tab-btn"        onclick="switchTab('rev', this)">🔁 Review</button>
+    <button class="tab-btn"        onclick="switchTab('lis', this)">🎧 Listening</button>
+    <button class="tab-btn"        onclick="switchTab('gr', this)">📗 Gerunds &amp; infinitives</button>
+    <button class="tab-btn"        onclick="switchTab('sp', this)">🎤 Speaking</button>
+    <button class="tab-btn"        onclick="switchTab('gmc', this)">📝 Задание 3</button>
+    <button class="tab-btn"        onclick="switchTab('views', this)">✍️ Two views</button>
+    <button class="tab-btn"        onclick="switchTab('hw', this)">🏠 Homework</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 0 — WARM-UP · Would you rather…? (5 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content active" id="tab-warm">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · warm-up</div>
+      <ul>
+        <li>“Five questions, and there is no right answer. Choose fast, then tell me why, starting with <i>I’d rather…</i> or <i>I’d prefer to…</i>.” After each choice the card tells the true story behind both schools: let her read it aloud.</li>
+        <li>On card 5 (alone or in a group): “Remember your reason. You will need it today.”</li>
+        <li>End: “You have just used two of today’s grammar patterns: <i>I’d rather study</i> (no <i>to</i>), <i>I’d prefer to study</i> (with <i>to</i>).”</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Warm-up · 4 min</div>
+      <h3>Would you rather…?</h3>
+      <p class="instr">Five pairs of schools, one card at a time. Choose one, then say why: <b>I’d rather…</b> / <b>I’d prefer to…</b> + a reason. Every school on the cards is real.</p>
+      <div class="wr-deck" id="wrDeck" data-noscore="1">
+        <div class="wr-card" data-a="🏰|study in a castle" data-b="⛵|study on a boat"><div class="wr-why"><b>Both are real.</b> 🏰 <b>Kimbolton School</b> in England is in a real castle, where Queen Catherine of Aragon, the first wife of Henry VIII, spent her last years. ⛵ In Bangladesh, where villages are cut off by floods every year, <b>boat schools</b> sail from village to village, pick the children up and teach them on board.</div><select class="ans-hidden" data-key="warm-0" aria-hidden="true" tabindex="-1"><option value=""></option><option>a</option><option>b</option></select></div>
+        <div class="wr-card" data-a="🌲|learn in a forest every day, in any weather" data-b="📻|learn at home, by radio or online"><div class="wr-why"><b>Both are real.</b> 🌲 In Denmark, children at <b>forest kindergartens</b> spend the whole day outdoors, rain or snow. 📻 In Australia, children on farms hundreds of kilometres from a school had lessons by two-way radio: the <b>School of the Air</b> started in 1951 and now works online.</div><select class="ans-hidden" data-key="warm-1" aria-hidden="true" tabindex="-1"><option value=""></option><option>a</option><option>b</option></select></div>
+        <div class="wr-card" data-a="🎩|wear a tailcoat to school every day" data-b="🙋|go to lessons only when you want to"><div class="wr-why"><b>Both are real.</b> 🎩 At <b>Eton College</b>, one of the most famous schools in England, the uniform is a black tailcoat. 🙋 At <b>Summerhill School</b> in England (founded in 1921), lessons are optional: the pupils decide whether to go.</div><select class="ans-hidden" data-key="warm-2" aria-hidden="true" tabindex="-1"><option value=""></option><option>a</option><option>b</option></select></div>
+        <div class="wr-card" data-a="✈️|spend a year at a school abroad" data-b="🏠|stay at your own school with your friends"><div class="wr-why"><b>You will meet two people who chose the first one.</b> In today’s listening, Poppy spent a year at a school in France and Harry a year in Switzerland. Were they glad they went?</div><select class="ans-hidden" data-key="warm-3" aria-hidden="true" tabindex="-1"><option value=""></option><option>a</option><option>b</option></select></div>
+        <div class="wr-card" data-a="👤|study alone, with a tutor" data-b="👥|study in a group of thirty"><div class="wr-why"><b>This one is not a fact: it is your essay topic from last time.</b> Some people believe studying alone is more efficient, while others are convinced that a group works better. Keep your reason: you will need it today.</div><select class="ans-hidden" data-key="warm-4" aria-hidden="true" tabindex="-1"><option value=""></option><option>a</option><option>b</option></select></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Notice · 1 min</div>
+      <h3>How did you say it?</h3>
+      <div class="tcard">
+        <ul>
+          <li><b>I’d rather</b> study in a castle <b>than</b> on a boat. <span class="note">(would rather + verb, no <i>to</i>)</span></li>
+          <li><b>I’d prefer to</b> learn at home. <span class="note">(would prefer + <i>to</i> + verb)</span></li>
+          <li><b>I prefer studying</b> alone <b>to studying</b> in a group. <span class="note">(prefer + <i>-ing</i>… to <i>-ing</i>)</span></li>
+        </ul>
+        <p class="note">Verb + <i>to</i> or verb + <i>-ing</i>? That is today’s grammar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 1 — REVIEW · copy detector + deck 1 (5 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-rev">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · review</div>
+      <ul>
+        <li>“Read your introduction aloud. Now let’s see how many words you took from the task.” The detector colours them. “К1 loses a point if the statement is not paraphrased. Change only the coloured words.”</li>
+        <li>Deck 1: eight words from their meanings, the first letter given. Key: notes, section 2.</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Your homework · 3 min</div>
+      <h3>The copy detector</h3>
+      <div class="task-box"><div class="prompt">Studying alone is more efficient than studying in a group. However, many people think differently.</div></div>
+      <p class="instr">Your introduction from Lesson 1.2 is below (if you wrote it on another device, paste or type it in). The words you took from the task light up.</p>
+      <textarea class="free-write" data-k="rev-intro" id="copyIn" placeholder="Paste your introduction here…"></textarea>
+      <div class="copy-view" id="copyView"></div>
+      <p class="instr" style="margin-top:12px">Now write it again and change every coloured word: <i>studying → learning, working · alone → on your own, independently · efficient → effective, productive · in a group → with classmates, together</i>.</p>
+      <textarea class="free-write" data-k="rev-intro2" data-wc="intro" placeholder="Nowadays… It is a debatable issue whether… Some people believe that…, while others…"></textarea>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Deck 1 · School &amp; education · 2 min</div>
+      <h3>Which word is it?</h3>
+      <p class="instr">Type the word or phrase. The first letter is given.</p>
+      <div class="quiz" id="qDeck">
+        <div class="row"><span class="row-n">1</span><span class="row-q">the money you pay a university for your course</span><input class="blank ans" placeholder="t…" data-answer="tuition fees|tuition fee" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">what you get after three or four years at university: “She has a ___ in economics.”</span><input class="blank ans" placeholder="d…" data-answer="degree" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">a student who is studying for a first degree</span><input class="blank ans" placeholder="u…" data-answer="undergraduate" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">money a student borrows to pay for university</span><input class="blank ans" placeholder="s…" data-answer="student loan|a student loan" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">the area and buildings of a university</span><input class="blank ans" placeholder="c…" data-answer="campus" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">marks for work all through the year, not only for one final exam</span><input class="blank ans" placeholder="c…" data-answer="continuous assessment" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">to go to school, lessons or lectures regularly</span><input class="blank ans" placeholder="a…" data-answer="attend" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q">to get better at something: “She has ___ great ___ in English.” (the whole expression)</span><input class="blank ans" placeholder="m…" data-answer="make progress|made progress" autocomplete="off" spellcheck="false"></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Watch out</div>
+          <ul>
+            <li><b>attend</b> school / a lecture: no <i>to</i>.</li>
+            <li><b>make</b> progress, <b>make</b> a decision, but <b>do</b> research.</li>
+            <li><b>tuition fees</b> = what you pay; a <b>student loan</b> = what you borrow to pay it.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 2 — LISTENING · Studying abroad (10 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-lis">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · listening</div>
+      <ul>
+        <li>Ex. 1 in two minutes: “Advantages on the left, disadvantages on the right. Short notes.”</li>
+        <li>Listen once: “Which of your ideas do they mention?” She ticks them in her lists (says them). Then again for Ex. 3.</li>
+        <li>The notes table: “These two columns are exactly what the essay needs.” Key: notes, section 3.</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Before you listen · 2 min</div>
+      <h3>A year at a school abroad</h3>
+      <p class="instr"><b>1.</b> What do you think are the advantages and disadvantages of studying abroad in a secondary school for a year? Make two lists.</p>
+      <div class="two-col">
+        <div><div class="col-h plus">＋ Advantages</div><textarea class="free-write" data-k="lis-plus" placeholder="new language…"></textarea></div>
+        <div><div class="col-h minus">− Disadvantages</div><textarea class="free-write" data-k="lis-minus" placeholder="missing your family…"></textarea></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Listen · 7 min</div>
+      <h3>Poppy and Harry</h3>
+      <p class="instr"><b>2.</b> Listen to two students, Poppy and Harry, talking about their experiences of studying abroad. Which of your ideas in 1 do they mention?</p>
+      <audio class="au" controls preload="metadata" src="audio/g1-studying-abroad.mp3"></audio>
+      <p class="instr" style="margin-top:12px"><b>3.</b> Who says these statements? Choose <b>Poppy</b>, <b>Harry</b> or <b>Both</b>. Don’t worry about the words in bold yet. Listen again to check.</p>
+      <div class="quiz" id="qWho">
+        <div class="row"><span class="row-n">1</span><span class="row-q"><b>Studying</b> abroad is expensive.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Both"></select></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">It’s hard <b>to make</b> friends when you don’t speak the language.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Harry"></select></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">I love <b>experiencing</b> new things.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Poppy"></select></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">Go to classes <b>to learn</b> the language before studying abroad.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Both"></select></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">I’ve always been interested in <b>learning</b> languages.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Poppy"></select></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">I went <b>swimming</b> in the middle of the week.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Poppy"></select></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">It wasn’t too far <b>to come</b> and go from England.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Poppy"></select></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q">I suggest <b>reading</b> about the country before you go.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Poppy"></select></div>
+        <div class="row"><span class="row-n">9</span><span class="row-q">I needed <b>to study</b> a lot of things when I came back to the UK.</span><select class="exam-select ans" data-opts="Poppy|Harry|Both" data-answer="Harry"></select></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 What they say</div>
+          <ul>
+            <li><b>1 Both:</b> “And was it expensive to study abroad?” “Yes!” (both of them).</li>
+            <li><b>4 Both:</b> Harry: “Go to classes to learn some of the language before you go.” Poppy: “Yes, I agree.”</li>
+            <li><b>2 Harry:</b> he didn’t speak a word of German, “which made it really hard to make new friends”. <b>9 Harry:</b> “lots of things that I needed to study that I hadn’t studied in my school in Switzerland”.</li>
+            <li><b>Poppy:</b> France was “not too far to come and go” (7); no classes on Wednesday, so she went swimming (6); “I suggest reading a bit about the country beforehand” (8).</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Into the essay · 1 min</div>
+      <h3>Notes: what did they gain, what was hard?</h3>
+      <p class="instr">From what you heard, note two or three things in each column. These are arguments for any essay about school and education.</p>
+      <div class="two-col">
+        <div><div class="col-h plus">They gained…</div><textarea class="free-write" data-k="lis-gain" placeholder="Poppy learnt to be more independent…"></textarea></div>
+        <div><div class="col-h minus">It was hard…</div><textarea class="free-write" data-k="lis-hard" placeholder="Harry couldn’t make friends at first because…"></textarea></div>
+      </div>
+      <details class="reading"><summary>Compare with the recording</summary><div class="rd-body">
+        <div class="two-col">
+          <div><div class="col-h plus">They gained…</div><ul><li>a foreign language (French, German)</li><li>new food, music, cultures</li><li>independence: Poppy did her own washing, cooking and shopping</li><li>Harry’s school helped him decide what to study at university</li><li>they saw how much their parents do and now help with the chores</li></ul></div>
+          <div><div class="col-h minus">It was hard…</div><ul><li>Harry spoke no German, so he couldn’t make friends at first</li><li>he felt lonely and homesick for months</li><li>it is expensive: flights, living costs</li><li>a lot of homework on Wednesdays (Poppy)</li><li>coming back: exams, essays and topics he hadn’t studied</li></ul></div>
+        </div>
+      </div></details>
+    </div>
+
+    <!-- EXTRA · Critical thinkers -->
+    <div class="exercise" data-extra="x-critical">
+      <div class="exercise-label">Critical thinkers <span class="extra-badge">Extra</span></div>
+      <h3>More advantages or disadvantages?</h3>
+      <p class="instr"><b>4.</b> In your opinion, are there more advantages or disadvantages to studying abroad for a year? What makes you say that? Use ideas from the listening and other facts, opinions and experiences to justify your opinion. Make notes under three headings, then share your ideas.</p>
+      <div class="plan-row"><b>Advantages</b><input data-k="x-ct-a" placeholder="…"></div>
+      <div class="plan-row"><b>Disadvantages</b><input data-k="x-ct-d" placeholder="…"></div>
+      <div class="plan-row"><b>My conclusion</b><input data-k="x-ct-c" placeholder="I think it depends on…"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 3 — GERUNDS & INFINITIVES · SB pp. 12–13 + book Ch. 9 §4 (17 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-gr">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · gerunds &amp; infinitives</div>
+      <ul>
+        <li>“The words in bold in the listening: some are <i>-ing</i>, some are <i>to</i> + verb. There are rules, and you will find them.” Ex. 1 with the rules box open.</li>
+        <li>Ex. 2: one sentence at a time. “If it is already right, copy it as it is.”</li>
+        <li>Into the essay: “These are sentences you will put into your phones essay.” Then the book’s three typical errors.</li>
+        <li>Keys: notes, section 4.</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 1 · The rules · 3 min</div>
+      <h3>Gerund or infinitive: why?</h3>
+      <p class="instr"><b>1.</b> Match the statements from the listening to the rules.</p>
+      <div class="tcard rules">
+        <div><h4>We use the gerund (-ing)…</h4><ul>
+          <li>as the subject / object of a sentence</li>
+          <li>with <i>go</i> to talk about physical activities</li>
+          <li>after prepositions</li>
+          <li>after verbs of liking or disliking (except with <i>would</i>: <i>would like, would prefer</i>)</li>
+          <li>after <i>admit, avoid, consider, involve, recommend, risk, suggest</i></li>
+        </ul></div>
+        <div><h4>We use the infinitive (to + verb)…</h4><ul>
+          <li>to explain why somebody does something</li>
+          <li>immediately after adjectives</li>
+          <li>after <i>too, enough, the first, the last</i></li>
+          <li>after <i>agree, appear, arrange, ask, decide, expect, help, learn, manage, need, promise, seem, try, want</i></li>
+        </ul></div>
+      </div>
+      <div class="quiz" id="qRules">
+        <div class="row"><span class="row-n">1</span><span class="row-q"><b>Studying</b> abroad is expensive.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="-ing: subject / object of a sentence"></select></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">It’s hard <b>to make</b> friends when you don’t speak the language.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="to: right after an adjective"></select></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">I love <b>experiencing</b> new things.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="-ing: after a verb of liking or disliking"></select></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">Go to classes <b>to learn</b> the language before studying abroad.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="to: why somebody does something"></select></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">I’ve always been interested in <b>learning</b> languages.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="-ing: after a preposition"></select></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">I went <b>swimming</b> in the middle of the week.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="-ing: go + a physical activity"></select></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">It wasn’t too far <b>to come</b> and go from England.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="to: after too, enough, the first, the last"></select></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q">I suggest <b>reading</b> about the country before you go.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="-ing: after admit, avoid, suggest…"></select></div>
+        <div class="row"><span class="row-n">9</span><span class="row-q">I needed <b>to study</b> a lot of things when I came back to the UK.</span><select class="exam-select ans" data-opts="-ing: subject / object of a sentence|-ing: go + a physical activity|-ing: after a preposition|-ing: after a verb of liking or disliking|-ing: after admit, avoid, suggest…|to: why somebody does something|to: right after an adjective|to: after too, enough, the first, the last|to: after agree, decide, need, want…" data-answer="to: after agree, decide, need, want…"></select></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Remember</div>
+          <ul>
+            <li>After a <b>preposition</b> always <i>-ing</i>: <i>interested in learning, worried about making, before studying</i>.</li>
+            <li><b>like / love / hate</b> + <i>-ing</i>, but <b>would like / would prefer</b> + <i>to</i>: <i>I love travelling</i>, <i>I’d like to travel</i>.</li>
+            <li>For many verbs there is no logic: learn them in pairs (<i>avoid doing, decide to do</i>).</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 2 · Right or wrong? · 5 min</div>
+      <h3>Is the gerund or infinitive used correctly?</h3>
+      <p class="instr"><b>2.</b> One sentence at a time. If it is wrong, rewrite it. If it is already correct, copy it as it is.</p>
+      <div class="quiz card-quiz" id="qRight" data-label="Correct it, or copy it if it is right">
+        <div class="row" data-why="Correct: <i>manage</i> + <i>to</i> + verb (rule: after <i>agree, decide, manage…</i>)."><span class="row-n">1</span><span class="row-q"><span class="cq-wrong">I managed to learn Portuguese after six months in Brazil.</span><input class="blank long ans" data-show="I managed to learn Portuguese after six months in Brazil. (correct)" data-answer="I managed to learn Portuguese after six months in Brazil" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>seem</i> + <i>to</i> + verb."><span class="row-n">2</span><span class="row-q"><span class="cq-wrong">My friend seems finding German easy.</span><input class="blank long ans" data-show="My friend seems to find German easy." data-answer="My friend seems to find German easy" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>avoid</i> + <i>-ing</i>."><span class="row-n">3</span><span class="row-q"><span class="cq-wrong">I usually avoid to do the housework.</span><input class="blank long ans" data-show="I usually avoid doing the housework." data-answer="I usually avoid doing the housework" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="Correct: <i>decide</i> + <i>(not) to</i> + verb. <i>Not</i> goes before <i>to</i>."><span class="row-n">4</span><span class="row-q"><span class="cq-wrong">I decided not to study abroad next year.</span><input class="blank long ans" data-show="I decided not to study abroad next year. (correct)" data-answer="I decided not to study abroad next year" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>the first / the last</i> + <i>to</i> + verb."><span class="row-n">5</span><span class="row-q"><span class="cq-wrong">I was the first British student studying in the school.</span><input class="blank long ans" data-show="I was the first British student to study in the school." data-answer="I was the first British student to study in the school|I was the first British student to study at the school" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>expect</i> + <i>to</i> + verb."><span class="row-n">6</span><span class="row-q"><span class="cq-wrong">The exams seem easy here so I expect passing them all.</span><input class="blank long ans" data-show="The exams seem easy here, so I expect to pass them all." data-answer="The exams seem easy here so I expect to pass them all" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>suggest</i> + <i>-ing</i> (or <i>suggest that I go</i>). Never <i>suggested me to go</i>."><span class="row-n">7</span><span class="row-q"><span class="cq-wrong">My American friend suggested go to school in the US.</span><input class="blank long ans" data-show="My American friend suggested going to school in the US." data-answer="My American friend suggested going to school in the US|My American friend suggested that I go to school in the US|My American friend suggested that I should go to school in the US|My American friend suggested I go to school in the US|My American friend suggested I should go to school in the US" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>risk</i> + <i>-ing</i>."><span class="row-n">8</span><span class="row-q"><span class="cq-wrong">You risk to feel lonely if you can’t speak the language.</span><input class="blank long ans" data-show="You risk feeling lonely if you can’t speak the language." data-answer="You risk feeling lonely if you can't speak the language|You risk feeling lonely if you cannot speak the language" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>consider</i> + <i>-ing</i>."><span class="row-n">9</span><span class="row-q"><span class="cq-wrong">Have you ever considered to live in another country?</span><input class="blank long ans" data-show="Have you ever considered living in another country?" data-answer="Have you ever considered living in another country" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>promise</i> + <i>to</i> + verb; <i>help sb (to) do</i>: both are fine."><span class="row-n">10</span><span class="row-q"><span class="cq-wrong">My friend promised helping me to learn the language.</span><input class="blank long ans" data-show="My friend promised to help me to learn the language." data-answer="My friend promised to help me to learn the language|My friend promised to help me learn the language" autocomplete="off" spellcheck="false"></span></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 3 · Into the essay · 5 min</div>
+      <h3>Sentences for your phones essay</h3>
+      <p class="instr"><b>a.</b> An essay sounds better when the subject is an action. Start each sentence with the <b>-ing</b> form.</p>
+      <div class="quiz card-quiz" id="qIngSubj" data-label="Start with the -ing form">
+        <div class="row" data-why="The <i>-ing</i> form is the subject: <i>Studying in a group</i> is useful."><span class="row-n">1</span><span class="row-q"><span class="cq-wrong">It is useful to study in a group.</span><input class="blank long ans" data-show="Studying in a group is useful." data-answer="Studying in a group is useful" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="One action = one subject → singular: <i>Using a phone… <b>can be</b></i>."><span class="row-n">2</span><span class="row-q"><span class="cq-wrong">It can be distracting to use a phone in class.</span><input class="blank long ans" data-show="Using a phone in class can be distracting." data-answer="Using a phone in class can be distracting|Using phones in class can be distracting" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>Banning phones</i> is one action, so the verb stays singular: <i>would be</i>."><span class="row-n">3</span><span class="row-q"><span class="cq-wrong">It would be unfair to ban phones completely.</span><input class="blank long ans" data-show="Banning phones completely would be unfair." data-answer="Banning phones completely would be unfair|Banning phones would be completely unfair" autocomplete="off" spellcheck="false"></span></div>
+        <div class="row" data-why="<i>Wearing a uniform <b>saves</b></i>: one action, third person, <i>-s</i>."><span class="row-n">4</span><span class="row-q"><span class="cq-wrong">It saves time in the morning to wear a uniform.</span><input class="blank long ans" data-show="Wearing a uniform saves time in the morning." data-answer="Wearing a uniform saves time in the morning|Wearing a school uniform saves time in the morning|Wearing uniform saves time in the morning" autocomplete="off" spellcheck="false"></span></div>
+      </div>
+      <p class="instr" style="margin-top:16px"><b>b.</b> Verbs that build reasons. Choose the form.</p>
+      <div class="quiz" id="qPatterns">
+        <div class="row"><span class="row-n">1</span><span class="row-q">Phones allow students <select class="exam-select ans" data-opts="find|to find|finding" data-answer="to find"></select> information in seconds.</span></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">A ban would prevent students from <select class="exam-select ans" data-opts="to chat|chat|chatting" data-answer="chatting"></select> online during lessons.</span></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">Many schools encourage pupils <select class="exam-select ans" data-opts="to use|using|use" data-answer="to use"></select> laptops for their projects.</span></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">Some pupils avoid <select class="exam-select ans" data-opts="talking|to talk|talk" data-answer="talking"></select> to their classmates at break because they are busy with their phones.</span></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">Parents want their children <select class="exam-select ans" data-opts="being|be|to be" data-answer="to be"></select> available in an emergency.</span></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">A ban would make students <select class="exam-select ans" data-opts="to talk|talk|talking" data-answer="talk"></select> to each other again.</span></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Patterns to keep</div>
+          <ul>
+            <li><b>allow / encourage / want sb to do</b> · <b>prevent / stop sb from doing</b> · <b>avoid doing</b></li>
+            <li><b>make / let sb do</b>, without <i>to</i>: <i>make students talk</i>, <i>let them choose</i>.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 4 · «Хочу в Лицей!» · Глава 9 §4 · 4 min</div>
+      <h3>Неправильное употребление герундия и инфинитива</h3>
+      <p class="instr">Одной из типичных ошибок при написании эссе является неправильное употребление герундия и инфинитива в качестве дополнения в предложении.</p>
+      <div class="tbl-wrap">
+        <table class="plan-map">
+          <tr><th>Типичные ошибки</th><th>Правильный вариант</th></tr>
+          <tr><td>In conclusion, I <i>would like</i> <b>stating</b> that it is important to be a well-educated person.</td><td>In conclusion, I <i>would like</i> <b>to state</b> that it is important to be a well-educated person.</td></tr>
+          <tr><td>The more you <i>practise</i> <b>to speak</b> English, the more fluent you will become.</td><td>The more you <i>practise</i> <b>speaking</b> English, the more fluent you will become.</td></tr>
+          <tr><td>Parents should <i>let</i> their children <b>to make</b> their own choice.</td><td>Parents should <i>let</i> their children <b>make</b> their own choice.</td></tr>
+        </table>
+      </div>
+      <div class="verb-lists">
+        <div><div class="vl-h">+ герундий (-ing)</div><p>admit · avoid · be worth · cannot help · cannot stand · carry on · deny · enjoy · fancy · feel like · finish · give up · imagine · involve · keep on · look forward to · mind · miss · postpone · practise · recommend · regret · risk · spend · suggest</p></div>
+        <div><div class="vl-h">+ инфинитив с to</div><p>afford · agree · appear · arrange · be able · cannot bear · cannot wait · care · choose · decide · demand · deserve · expect · happen · hesitate · hope · learn · manage · offer · plan · pretend · promise · refuse · seem · teach · tend · wait · want · would like</p></div>
+        <div><div class="vl-h">+ инфинитив без to</div><p>can · could · had better · let · make · may · might · must · should · would rather</p></div>
+      </div>
+      <p class="orig-instr" style="margin-top:14px">Задание 7. Заполни пропуски герундием или инфинитивом.</p>
+      <div class="quiz" id="qZ7">
+        <div class="row"><span class="row-n">4</span><span class="row-q">One of the most important responsibilities of the media is to avoid <span class="stem">TO STEREOTYPE</span> <input class="blank ans" data-answer="stereotyping" autocomplete="off" spellcheck="false">.</span></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">I would like <span class="stem">TO UNDERLINE</span> <input class="blank ans" data-answer="to underline" autocomplete="off" spellcheck="false"> that economic progress is essential for the further development of our country.</span></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">The fight against terrorism is a battle that mankind cannot afford <span class="stem">TO LOSE</span> <input class="blank ans" data-answer="to lose" autocomplete="off" spellcheck="false">.</span></div>
+        <div class="row"><span class="row-n">12</span><span class="row-q">If you want <span class="stem">TO BECOME</span> <input class="blank ans" data-answer="to become" autocomplete="off" spellcheck="false"> successful, you should <span class="stem">TO LEARN</span> <input class="blank ans" data-answer="learn" autocomplete="off" spellcheck="false"> to give up <span class="stem">TO SAY</span> <input class="blank ans" data-answer="saying" autocomplete="off" spellcheck="false"> ‘Yes’ to things that do not support your goals.</span></div>
+        <div class="row"><span class="row-n">13</span><span class="row-q">I look forward <span class="stem">TO RECEIVE</span> <input class="blank ans" data-answer="to receiving" autocomplete="off" spellcheck="false"> your response to the questions asked in the present letter.</span></div>
+        <div class="row"><span class="row-n">16</span><span class="row-q">Parents should <span class="stem">TO TEACH</span> <input class="blank ans" data-answer="teach" autocomplete="off" spellcheck="false"> their children <span class="stem">TO RESPECT</span> <input class="blank ans" data-answer="to respect" autocomplete="off" spellcheck="false"> adults.</span></div>
+        <div class="row"><span class="row-n">18</span><span class="row-q">One day I will probably regret <span class="stem">NOT TO TAKE</span> <input class="blank ans" data-answer="not taking" autocomplete="off" spellcheck="false"> your advice.</span></div>
+        <div class="row"><span class="row-n">20</span><span class="row-q">Running your own business usually involves <span class="stem">TO WORK</span> <input class="blank ans" data-answer="working" autocomplete="off" spellcheck="false"> long hours.</span></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Why</div>
+          <ul>
+            <li><b>avoid, give up, regret, involve</b> + <i>-ing</i>. <b>would like, afford, want</b> + <i>to</i>. <b>should</b> + verb without <i>to</i>.</li>
+            <li><b>13 look forward to receiving:</b> the gap has <i>to</i> + <i>-ing</i>, because <i>to</i> is a preposition here.</li>
+            <li><b>18 not taking:</b> <i>not</i> goes before the <i>-ing</i> form.</li>
+          </ul>
+        </div></div>
+      </div>
+      <span class="book">📕 Хочу в Лицей! · Глава 9 · §4 · Задание 7</span>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 5 · Your grammar cards · to revise any time</div>
+      <h3>Grammar · Gerunds &amp; infinitives</h3>
+      <p class="instr">Every verb from today on a card: <b>avoid + …?</b> on the front, <b>avoid doing</b> with an example and the rule on the back. <b>🎯 Learn</b> and <b>📝 Test</b> ask what comes after each verb (<i>doing</i>, <i>to do</i> or <i>do</i>?), then give you a sentence to finish: <i>I usually avoid ___ (do) the housework.</i> In the list below, <b>🙈 Hide endings</b> turns it into a self-test. The same deck is on the Flashcards page.</p>
+      <div class="fc-app" data-deck="gr1"></div>
+      <details class="reading" style="margin-top:12px"><summary>📋 All the patterns on one page</summary><div class="rd-body"><div class="fc-list" data-deck="gr1"></div></div></details>
+    </div>
+
+    <!-- EXTRA · SB p. 13 Ex. 3a Language focus -->
+    <div class="exercise" data-extra="x-langfocus">
+      <div class="exercise-label">Grammar practice · Language focus <span class="extra-badge">Extra</span></div>
+      <h3>Learning a new language? Learn vocabulary!</h3>
+      <p class="instr"><b>3a.</b> Choose the correct alternative.</p>
+      <div class="quiz">
+        <div class="passage-box gap-passage">
+          <p><span class="gn">a</span><select class="exam-select ans" data-opts="Learning|To learn" data-answer="Learning"></select> vocabulary is an essential part of learning any language because, after all, it’s very difficult <span class="gn">b</span><select class="exam-select ans" data-opts="communicating|to communicate" data-answer="to communicate"></select> much without words. Some experts believe there must be at least a million words in English. It’s clearly impossible <span class="gn">c</span><select class="exam-select ans" data-opts="learning|to learn" data-answer="to learn"></select> all the words in a language. And it’s important <span class="gn">d</span><select class="exam-select ans" data-opts="remembering|to remember" data-answer="to remember"></select> that when we don’t know a word for something, we can always paraphrase it, or explain it by <span class="gn">e</span><select class="exam-select ans" data-opts="using|to use" data-answer="using"></select> other simpler words. But it’s always useful <span class="gn">f</span><select class="exam-select ans" data-opts="learning|to learn" data-answer="to learn"></select> lots of new words, too.</p>
+          <p>When we come across an important new word, most people use a dictionary <span class="gn">g</span><select class="exam-select ans" data-opts="looking|to look" data-answer="to look"></select> up the meaning. But avoid only <span class="gn">h</span><select class="exam-select ans" data-opts="looking|to look" data-answer="looking"></select> at the first definition you see – you risk <span class="gn">i</span><select class="exam-select ans" data-opts="making|to make" data-answer="making"></select> a big mistake, because many words in English have more than one meaning. And if you use a translation app or website <span class="gn">j</span><select class="exam-select ans" data-opts="finding|to find" data-answer="to find"></select> the meaning of a new word, be aware that they don’t always manage <span class="gn">k</span><select class="exam-select ans" data-opts="giving|to give" data-answer="to give"></select> you the right word, so check somewhere else, too.</p>
+          <p>If you want <span class="gn">l</span><select class="exam-select ans" data-opts="remembering|to remember" data-answer="to remember"></select> new vocabulary, most people suggest <span class="gn">m</span><select class="exam-select ans" data-opts="writing|to write" data-answer="writing"></select> the words down in a list (in a notebook, for example, or with an app if you prefer). Of course, <span class="gn">n</span><select class="exam-select ans" data-opts="memorising|to memorise" data-answer="memorising"></select> new words involves <span class="gn">o</span><select class="exam-select ans" data-opts="revising|to revise" data-answer="revising"></select> them from time to time. It helps <span class="gn">p</span><select class="exam-select ans" data-opts="revising|to revise" data-answer="to revise"></select> frequently for shorter periods than for a long time just before a vocabulary test. If you can’t stand <span class="gn">q</span><select class="exam-select ans" data-opts="sitting|to sit" data-answer="sitting"></select> on your own with your vocabulary list, find a study buddy and get some exercise. Go <span class="gn">r</span><select class="exam-select ans" data-opts="to run|running" data-answer="running"></select> together and test each other!</p>
+        </div>
+      </div>
+      <p class="instr" style="margin-top:12px"><b>3b.</b> How and when do you use a dictionary? What do you think are good ways to learn vocabulary?</p>
+      <textarea class="free-write" data-k="x-lf-3b" placeholder="I usually… I think the best way to learn words is…"></textarea>
+    </div>
+
+    <!-- EXTRA · SB p. 13 Ex. 4a New kid at school -->
+    <div class="exercise" data-extra="x-newkid">
+      <div class="exercise-label">Grammar practice · New kid at school? <span class="extra-badge">Extra</span></div>
+      <h3>Advice from past students</h3>
+      <p class="instr"><b>4a.</b> Complete the text with the gerund or infinitive form of the verbs given.</p>
+      <div class="quiz" id="qNewKid">
+        <div class="passage-box gap-passage">
+          <p><span class="gn">1</span> ‘I was worried about <span class="stem">MAKE</span> <input class="blank ans" data-answer="making" autocomplete="off" spellcheck="false"> friends but you just need <span class="stem">REMEMBER</span> <input class="blank ans" data-answer="to remember" autocomplete="off" spellcheck="false"> lots of other people are probably in the same position as you.’</p>
+          <p><span class="gn">2</span> ‘I was afraid of <span class="stem">GET</span> <input class="blank ans" data-answer="getting" autocomplete="off" spellcheck="false"> lost in my new school, but now it’s funny <span class="stem">THINK</span> <input class="blank ans" data-answer="to think" autocomplete="off" spellcheck="false"> that I met the person who has become my best friend when we both got lost and asked each other for help.’</p>
+          <p><span class="gn">3</span> ‘You need <span class="stem">PAY</span> <input class="blank ans" data-answer="to pay" autocomplete="off" spellcheck="false"> attention to what your teachers say because, if not, you risk <span class="stem">MAKE</span> <input class="blank ans" data-answer="making" autocomplete="off" spellcheck="false"> a bad impression on the first day.’</p>
+          <p><span class="gn">4</span> ‘I suggest <span class="stem">JOIN</span> <input class="blank ans" data-answer="joining" autocomplete="off" spellcheck="false"> a club. Why? <span class="stem">MEET</span> <input class="blank ans" data-answer="To meet" autocomplete="off" spellcheck="false"> people who enjoy <span class="stem">DO</span> <input class="blank ans" data-answer="doing" autocomplete="off" spellcheck="false"> the same things as you. <span class="stem">MAKE</span> <input class="blank ans" data-answer="Making" autocomplete="off" spellcheck="false"> new friends is much easier that way.’</p>
+          <p><span class="gn">5</span> ‘I recommend <span class="stem">SPEAK</span> <input class="blank ans" data-answer="speaking" autocomplete="off" spellcheck="false"> to other students and teachers if you have any problems. It always helps <span class="stem">TALK</span> <input class="blank ans" data-answer="to talk" autocomplete="off" spellcheck="false"> to someone because <span class="stem">SHARE</span> <input class="blank ans" data-answer="sharing" autocomplete="off" spellcheck="false"> a problem makes you feel much better.’</p>
+        </div>
+      </div>
+      <p class="instr" style="margin-top:12px"><b>4b.</b> What do you think of the advice? Can you think of any other advice for someone starting at a new school, like the Лицей?</p>
+      <textarea class="free-write" data-k="x-nk-4b" placeholder="I would suggest… It is important to…"></textarea>
+    </div>
+
+    <!-- EXTRA · SB p. 13 Ex. 5 -->
+    <div class="exercise" data-extra="x-trueforyou">
+      <div class="exercise-label">Use it… don’t lose it! <span class="extra-badge">Extra</span></div>
+      <h3>Make the sentences true for you</h3>
+      <p class="instr"><b>5.</b> Continue these sentences with a verb in the gerund or infinitive form.</p>
+      <div class="plan-row"><b>1</b><input data-k="x-tf-1" placeholder="This year I would like…"></div>
+      <div class="plan-row"><b>2</b><input data-k="x-tf-2" placeholder="Generally I don’t mind…"></div>
+      <div class="plan-row"><b>3</b><input data-k="x-tf-3" placeholder="Last year I managed…"></div>
+      <div class="plan-row"><b>4</b><input data-k="x-tf-4" placeholder="I often go…"></div>
+      <div class="plan-row"><b>5</b><input data-k="x-tf-5" placeholder="I think it’s essential…"></div>
+      <div class="plan-row"><b>6</b><input data-k="x-tf-6" placeholder="I relax in the evening by…"></div>
+      <div class="plan-row"><b>7</b><input data-k="x-tf-7" placeholder="I’m really interested in…"></div>
+      <div class="plan-row"><b>8</b><input data-k="x-tf-8" placeholder="To learn English well, I suggest…"></div>
+      <div class="plan-row"><b>9</b><input data-k="x-tf-9" placeholder="This year at school I really want…"></div>
+      <div class="plan-row"><b>10</b><input data-k="x-tf-10" placeholder="I think I’m old enough…"></div>
+    </div>
+
+    <!-- EXTRA · link to the Lesson 1.2 reading -->
+    <div class="exercise" data-extra="x-forum13">
+      <div class="exercise-label">Reading · Extra-curricular activities <span class="extra-badge">Extra</span></div>
+      <h3>The StudentLife forum</h3>
+      <p class="instr">The forum text (five students suggest unusual clubs, with the recording) is in Lesson 1.2. Do it there if you have not done it yet.</p>
+      <a class="btn btn-ghost" href="lesson-1-2.html">Open Lesson 1.2 →</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 4 — SPEAKING · ОГЭ monologue (10 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-sp">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · speaking</div>
+      <ul>
+        <li>The Speaking bank in one minute (she reads the patterns aloud), Ex. 6 in one more.</li>
+        <li>“Points 2 and 3 are the two columns from the listening.” 1.5 min plan, 2 min talk. Count sentences and points; one comment (notes, section 5).</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Speaking bank · expressing preferences · 2 min</div>
+      <h3>prefer · would prefer · would rather</h3>
+      <div class="tcard">
+        <ul>
+          <li><b>prefer</b> · I prefer (not) <b>to go</b> out. · They prefer me <b>to spend</b> more time with them. · I prefer <b>revising</b> alone. · I prefer <b>doing</b> homework on Saturday <b>to doing</b> it on Sunday.</li>
+          <li><b>would prefer</b> · I’d prefer (not) <b>to study</b> at the weekend. · I’d prefer <b>to study</b> in the US <b>than to do</b> it here. · They’d prefer me (not) <b>to go</b> out with my friends.</li>
+          <li><b>would rather</b> · I’d rather (not) <b>live</b> in a big city. · I’d rather <b>study</b> abroad <b>than study</b> here. · My parents would rather I <b>didn’t study</b> abroad.</li>
+        </ul>
+      </div>
+      <p class="instr" style="margin-top:14px"><b>6.</b> Put the verbs in the correct form.</p>
+      <div class="quiz" id="qPrefer">
+        <div class="row"><span class="row-n">1</span><span class="row-q">She’d prefer <span class="stem">NOT GO</span> <input class="blank ans" data-answer="not to go" autocomplete="off" spellcheck="false"> to university.</span></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">She prefers <span class="stem">SPEAK</span> <input class="blank ans" data-answer="speaking|to speak" autocomplete="off" spellcheck="false"> English.</span></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">He’d rather <span class="stem">HAVE</span> <input class="blank ans" data-answer="have" autocomplete="off" spellcheck="false"> continuous assessment than <span class="stem">DO</span> <input class="blank ans" data-answer="do" autocomplete="off" spellcheck="false"> exams.</span></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">I’d prefer <span class="stem">LEARN</span> <input class="blank ans" data-answer="to learn" autocomplete="off" spellcheck="false"> languages than <span class="stem">STUDY</span> <input class="blank ans" data-answer="to study|study" autocomplete="off" spellcheck="false"> science.</span></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">They’d prefer me <span class="stem">NOT LEAVE</span> <input class="blank ans" data-answer="not to leave" autocomplete="off" spellcheck="false"> home yet.</span></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">I prefer <span class="stem">DO</span> <input class="blank ans" data-answer="doing" autocomplete="off" spellcheck="false"> sport to <span class="stem">DO</span> <input class="blank ans" data-answer="doing" autocomplete="off" spellcheck="false"> homework.</span></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">I’d rather we <span class="stem">GO</span> <input class="blank ans" data-answer="went" autocomplete="off" spellcheck="false"> cycling.</span></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 The three patterns</div>
+          <ul>
+            <li><b>prefer + -ing … to + -ing</b> (in general) · <b>would prefer + to</b> (this time) · <b>would rather + verb</b>, no <i>to</i>.</li>
+            <li><b>would rather + another person + past simple</b>, even about now: <i>I’d rather we <b>went</b></i>.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Speaking · ОГЭ monologue · 8 min</div>
+      <h3>Studying abroad</h3>
+      <div class="facts">
+        <span class="fact">⏱ 1.5 min to plan</span>
+        <span class="fact">🎤 up to 2 min to speak</span>
+        <span class="fact">💬 10–12 sentences</span>
+        <span class="fact">✅ all three points</span>
+      </div>
+      <div class="scard">
+        <h4>You are going to give a talk about studying abroad.</h4>
+        <p>You will have to start in 1.5 minutes and will speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
+        <ol>
+          <li>whether you would like to study abroad and where,</li>
+          <li>what you could gain from it,</li>
+          <li>what might be difficult.</li>
+        </ol>
+        <p style="margin-top:8px">You have to talk continuously.</p>
+      </div>
+      <div class="timer" data-sec="90" data-label="Plan"></div>
+      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="e.g. yes · Edinburgh / Japan · why?"></div>
+      <div class="plan-row"><b>Point 2</b><input data-k="sp-p2" placeholder="e.g. language · independence · an example"></div>
+      <div class="plan-row"><b>Point 3</b><input data-k="sp-p3" placeholder="e.g. homesick · expensive · catching up"></div>
+      <div class="timer" data-sec="120" data-label="Speak"></div>
+
+      <h3 style="margin-top:18px">Words and phrases that help</h3>
+      <ul class="phrases">
+        <li>I’d like to talk about studying abroad. <i>(opening)</i></li>
+        <li>I’d rather study in… than… because…</li>
+        <li>I’d prefer to spend a year in…</li>
+        <li>Studying abroad helps you (to) become more independent.</li>
+        <li>I’ve always been interested in learning…</li>
+        <li>You learn to… / You get used to…</li>
+        <li>It can be hard to make friends when…</li>
+        <li>You risk feeling lonely / homesick.</li>
+        <li>For example, Harry couldn’t…</li>
+        <li>To sum up, … <i>(closing)</i></li>
+      </ul>
+
+      <h3 style="margin-top:18px">Self-check</h3>
+      <ul class="check-list" id="spCheck">
+        <li><label><input type="checkbox"><span class="t">I started with an opening sentence.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I talked about all three points.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">Each point had a reason or an example.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I used <i>I’d rather</i> or <i>I’d prefer</i> correctly.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I said about 10–12 sentences and finished with a closing sentence.</span></label></li>
+      </ul>
+      <textarea class="free-write" data-k="sp-better" placeholder="Today I… Next time I will…"></textarea>
+    </div>
+
+    <!-- EXTRA · Developing speaking, track 4 -->
+    <div class="exercise" data-extra="x-devsp">
+      <div class="exercise-label">Developing speaking · giving personal information <span class="extra-badge">Extra</span></div>
+      <h3>Five students answer a question</h3>
+      <p class="instr"><b>2.</b> Listen to five students answering these questions. Match each student to one of the questions.</p>
+      <audio class="au" controls preload="none" src="audio/g1-preferences.mp3"></audio>
+      <div class="quiz" id="qDevSp">
+        <div class="row"><span class="row-n">A</span><span class="row-q">Student A</span><select class="exam-select ans" data-opts="Are there many interesting things to do in your town at the weekend?|Do you usually have a lot of homework at the weekend?|What would you like to do when you leave school?|What sports or games do you enjoy playing?|Do you prefer spending time with your family or with your friends at the weekend?" data-answer="What would you like to do when you leave school?"></select></div>
+        <div class="row"><span class="row-n">B</span><span class="row-q">Student B</span><select class="exam-select ans" data-opts="Are there many interesting things to do in your town at the weekend?|Do you usually have a lot of homework at the weekend?|What would you like to do when you leave school?|What sports or games do you enjoy playing?|Do you prefer spending time with your family or with your friends at the weekend?" data-answer="Do you usually have a lot of homework at the weekend?"></select></div>
+        <div class="row"><span class="row-n">C</span><span class="row-q">Student C</span><select class="exam-select ans" data-opts="Are there many interesting things to do in your town at the weekend?|Do you usually have a lot of homework at the weekend?|What would you like to do when you leave school?|What sports or games do you enjoy playing?|Do you prefer spending time with your family or with your friends at the weekend?" data-answer="What sports or games do you enjoy playing?"></select></div>
+        <div class="row"><span class="row-n">D</span><span class="row-q">Student D</span><select class="exam-select ans" data-opts="Are there many interesting things to do in your town at the weekend?|Do you usually have a lot of homework at the weekend?|What would you like to do when you leave school?|What sports or games do you enjoy playing?|Do you prefer spending time with your family or with your friends at the weekend?" data-answer="Do you prefer spending time with your family or with your friends at the weekend?"></select></div>
+        <div class="row"><span class="row-n">E</span><span class="row-q">Student E</span><select class="exam-select ans" data-opts="Are there many interesting things to do in your town at the weekend?|Do you usually have a lot of homework at the weekend?|What would you like to do when you leave school?|What sports or games do you enjoy playing?|Do you prefer spending time with your family or with your friends at the weekend?" data-answer="Are there many interesting things to do in your town at the weekend?"></select></div>
+      </div>
+      <p class="instr" style="margin-top:14px"><b>3.</b> Listen again. Does each student give a reason, or any personal details or examples, to support their answer?</p>
+      <div class="quiz" id="qDevSp3">
+        <div class="row"><span class="row-n">A</span><span class="row-q">Student A</span><select class="exam-select ans" data-opts="yes|no" data-answer="yes"></select></div>
+        <div class="row"><span class="row-n">B</span><span class="row-q">Student B</span><select class="exam-select ans" data-opts="yes|no" data-answer="yes"></select></div>
+        <div class="row"><span class="row-n">C</span><span class="row-q">Student C</span><select class="exam-select ans" data-opts="yes|no" data-answer="no"></select></div>
+        <div class="row"><span class="row-n">D</span><span class="row-q">Student D</span><select class="exam-select ans" data-opts="yes|no" data-answer="yes"></select></div>
+        <div class="row"><span class="row-n">E</span><span class="row-q">Student E</span><select class="exam-select ans" data-opts="yes|no" data-answer="yes"></select></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Why it matters</div>
+          <ul><li>Student C only says “I love football… It’s great… I really like it!”: no reason, no example. A reason or a personal detail keeps the conversation going, and in the ОГЭ it is what fills your 10–12 sentences.</li></ul>
+        </div></div>
+      </div>
+      <p class="instr" style="margin-top:14px"><b>7a.</b> Answer these questions with a reason and a personal detail, using the Speaking bank.</p>
+      <ol style="margin:0 0 10px 20px;line-height:1.9">
+        <li>Would you rather do physical or mental work?</li>
+        <li>Would you rather study at home or in a library?</li>
+        <li>Would you prefer to study in a big school or a small school?</li>
+        <li>Do you prefer studying alone or with other people?</li>
+        <li>Would you rather have a school uniform or wear what you like?</li>
+      </ol>
+      <textarea class="free-write" data-k="x-7a" placeholder="I’d rather… because…"></textarea>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 5 — ЗАДАНИЕ 3 · grammar MC (13 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-gmc">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · Задание 3</div>
+      <ul>
+        <li>“Задание 3 of the test, like on Thursday a week ago, on today’s grammar. Eight minutes. Read the words before and after each gap: they decide.”</li>
+        <li>Key and traps: notes, section 6.</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <span class="task-num">Задание 3 · Grammar</span>
+      <p class="orig-instr">Прочитайте текст и вставьте вместо каждого пропуска A–J нужную грамматическую форму, выбрав один из четырёх предложенных вариантов.</p>
+      <div class="timer" data-sec="480" data-label="Задание 3"></div>
+      <div class="quiz" id="qG3">
+        <div class="passage-box gap-passage">
+          <h4>My Exchange Year in Edinburgh</h4>
+          <p>Last year I spent ten months at a secondary school in Edinburgh. Before I left, I was really worried about <span class="gn">A</span><select class="exam-select ans" data-opts="to make|made|making|make" data-answer="making"></select> new friends, because my English was far from perfect. My parents had always encouraged me <span class="gn">B</span><select class="exam-select ans" data-opts="to try|trying|try|tried" data-answer="to try"></select> new things, but I had never lived away from home before.</p>
+          <p>To be honest, the first weeks were <span class="gn">C</span><select class="exam-select ans" data-opts="exhausted|exhaust|to exhaust|exhausting" data-answer="exhausting"></select>. Everything was new, and I wasn’t used to <span class="gn">D</span><select class="exam-select ans" data-opts="speak|speaking|spoken|have spoken" data-answer="speaking"></select> English all day long. Back in Russia I used to <span class="gn">E</span><select class="exam-select ans" data-opts="spending|spent|have spent|spend" data-answer="spend"></select> six hours a day sitting at a desk and listening to the teacher, but in Scotland the lessons were much more practical. Our teachers let us <span class="gn">F</span><select class="exam-select ans" data-opts="choose|to choose|choosing|chose" data-answer="choose"></select> our own projects, and we often worked in small groups.</p>
+          <p>The best decision of the year was joining the school debating club. I was the first student from Russia <span class="gn">G</span><select class="exam-select ans" data-opts="joining|to join|joined|join" data-answer="to join"></select> it, and at first I hardly said a word. I was also <span class="gn">H</span><select class="exam-select ans" data-opts="surprised|surprising|surprise|surprisingly" data-answer="surprised"></select> to find out how many of my classmates had part-time jobs: some of them worked in cafés three evenings a week!</p>
+          <p>Since I came back, I <span class="gn">I</span><select class="exam-select ans" data-opts="kept|had kept|have kept|am keeping" data-answer="have kept"></select> in touch with my host family, and we talk online almost every Sunday. I really miss <span class="gn">J</span><select class="exam-select ans" data-opts="to walk|walking|walk|walked" data-answer="walking"></select> along the old streets of the city, and I hope to go back one day.</p>
+        </div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Why · the words around the gap decide</div>
+          <ul>
+            <li><b>A making:</b> <i>worried about</i>: after a preposition, <i>-ing</i>.</li>
+            <li><b>B to try:</b> <i>encourage sb to</i> do something.</li>
+            <li><b>C exhausting:</b> the weeks made me tired → <i>-ing</i>. <b>H surprised:</b> how <i>I</i> felt → <i>-ed</i>.</li>
+            <li><b>D speaking</b> and <b>E spend:</b> <i>be used to + -ing</i> = it is normal for me; <i>used to + verb</i> = a past habit.</li>
+            <li><b>F choose:</b> <i>let sb do</i>, no <i>to</i> (the typical error from the book).</li>
+            <li><b>G to join:</b> <i>the first… to</i> do something.</li>
+            <li><b>I have kept:</b> <i>since I came back</i> → from then up to now → present perfect.</li>
+            <li><b>J walking:</b> <i>miss + -ing</i>.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 6 — TWO VIEWS · official plan + book Ch. 4 (30 min)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-views">
+
+    <div class="teacher-only">
+      <div class="to-label">👩‍🏫 Teacher only · what to say · two views</div>
+      <ul>
+        <li>“Last time: the introduction. Today: what goes into the two middle paragraphs, and how to find it fast.” Read the official box; underline <i>обеих</i>.</li>
+        <li>The book’s plan: steps 1–2 are today’s work; steps 3–4 move to the conclusion. Paraphrase with card T2, then two topics against the timer.</li>
+        <li>Keys: notes, section 7. Зад. 3’s topics are given in the 2026 form on purpose.</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 1 · What the Лицей says · 3 min</div>
+      <h3>The main body in the official task</h3>
+      <div class="task-box">
+        <div>Use the following plan:</div>
+        <ul>
+          <li><b>1. Introduction</b>: state the problem · identify the two opinions given in the task</li>
+          <li><b>2. Main Body</b>
+            <ul><li><span class="hl">Body paragraph 1: Point of view 1 + 1 or 2 reasons to support it</span></li><li><span class="hl">Body paragraph 2: Point of view 2 + 1 or 2 reasons to support it</span></li></ul></li>
+          <li><b>3. Conclusion</b>: summarise the main points of your essay and state your opinion</li>
+        </ul>
+      </div>
+      <div class="official">
+        <div class="of-h">Критерии оценивания · К1 = 3</div>
+        «В основной части даны полные аргументы в поддержку обеих точек зрения, приведены релевантные примеры.»
+        <div class="of-h" style="margin-top:8px">К1 = 1, if…</div>
+        «…рассмотрена только одна из предложенных точек зрения; или мнение автора отсутствует/ сформулировано неясно»
+      </div>
+      <div class="quiz" id="qBody">
+        <div class="row"><span class="row-n">1</span><span class="row-q">Which views do you argue in the main body?</span><select class="exam-select ans" data-opts="only the one I agree with|both views|my own view only|neither: just facts" data-answer="both views"></select></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">An essay argues only one view. К1 can be…</span><select class="exam-select ans" data-opts="3 if the arguments are good|2|no more than 1|0 for the whole essay" data-answer="no more than 1"></select></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">When do you decide your own opinion? (You write it in the conclusion.)</span><select class="exam-select ans" data-opts="only after the essay is finished|before writing, in the plan|in the first sentence|never: the essay is neutral" data-answer="before writing, in the plan"></select></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 2 · The book’s method · 3 min</div>
+      <h3>«Хочу в Лицей!» · Глава 4 · Учимся рассуждать</h3>
+      <details class="reading" open><summary>📕 План действий</summary><div class="rd-body">
+        <ol>
+          <li><span class="step-now">today</span> <b>Сформулируй</b> две противоположные точки зрения по проблеме эссе.</li>
+          <li><span class="step-now">today</span> <b>Продумай 2–3 аргумента</b> в поддержку каждой позиции (… на этапе написания черновика <i>лучше продумать больше</i> аргументов, чтобы потом можно было выбрать наиболее весомые).</li>
+          <li><span class="step-later">conclusion</span> <b>Выбери</b> ту точку зрения, которую тебе проще аргументировать.</li>
+          <li><span class="step-later">conclusion</span> <b>Составь</b> предложение (opinion statement), не забывая о <i>перефразировании</i> темы.</li>
+        </ol>
+      </div></details>
+      <details class="reading" open><summary>📕 Мастер-класс · Living in the countryside is the best option for teens.</summary><div class="rd-body">
+        <p>1. Формулируем две противоположные точки зрения по проблеме эссе. 2. Продумываем аргументы в поддержку каждой позиции.</p>
+        <div class="tbl-wrap"><table class="plan-map">
+          <tr><th>＋ It is beneficial for teenagers to grow up in the country.</th><th>− Country life is not suitable for modern young people.</th></tr>
+          <tr><td>1. Living outside cities and towns is much better for health.</td><td>1. Teenagers find living in the countryside boring.</td></tr>
+          <tr><td>2. Country living prepares young people for real life hardships and teaches them a variety of practical skills.</td><td>2. There are few opportunities to get a proper education.</td></tr>
+          <tr><td></td><td>3. Country life lacks modern conveniences.</td></tr>
+        </table></div>
+        <p style="margin-top:8px">3. Выбираем более легко доказуемую точку зрения, что подросткам лучше расти в городе. 4. Составляем полное предложение: <i>From my point of view, country life is not suitable for modern young people.</i></p>
+      </div></details>
+      <span class="book">📕 Хочу в Лицей! · Глава 4</span>
+      <div class="demo-note" style="margin-top:12px">In the 2026 essay <b>both</b> columns are written: the left one becomes Body paragraph 1, the right one Body paragraph 2. Steps 3–4 (your side and your opinion sentence) go into the <b>conclusion</b>. Look at the masterclass: each view is a full sentence in new words (<i>teens → teenagers, young people; the best option → beneficial</i>), and each reason answers “why?”.</div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 3 · Paraphrase · card T2 + Задание 4 · 6 min</div>
+      <h3>Say it in other words</h3>
+      <div class="tcard">
+        <h4>Card T2 · The paraphrase bank</h4>
+        <ul>
+          <li><b>teenagers</b> = young people, adolescents, pupils, students · <b>parents</b> = mothers and fathers, adults</li>
+          <li><b>important</b> = essential, vital, crucial · <b>useful</b> = beneficial, helpful · <b>harmful</b> = damaging, bad for</li>
+          <li><b>ban</b> = prohibit, forbid, not allow · <b>obligatory</b> = compulsory · <b>allowed</b> = permitted</li>
+          <li><b>more efficient</b> = more effective, more productive · <b>alone</b> = on your own, independently</li>
+          <li><b>think differently</b> = disagree, hold the opposite view, are convinced that…</li>
+        </ul>
+        <p class="note">Your bank grows every lesson. Change the word, keep the meaning.</p>
+      </div>
+      <p class="orig-instr" style="margin-top:14px">Задание 4. Подбери синонимы к значимым словам из тем эссе.</p>
+      <p class="instr">Tap each coloured word and choose the word that keeps its meaning. Watch the sentence turn into your own words.</p>
+      <div class="quiz para-quiz" id="qPara">
+        <div class="para-card"><div class="para-n">Topic 1</div>
+          <div class="passage-box para-s"><p>Using <select class="exam-select ans" data-ph="mobile phones" data-opts="landlines|laptops|smartphones" data-answer="smartphones"></select> <select class="exam-select ans" data-ph="at school" data-opts="in the classroom|after school|at home" data-answer="in the classroom"></select> should be <select class="exam-select ans" data-ph="prohibited" data-opts="allowed|banned|punished" data-answer="banned"></select>.</p></div>
+          <div class="para-out"></div></div>
+        <div class="para-card"><div class="para-n">Topic 2</div>
+          <div class="passage-box para-s"><p><select class="exam-select ans" data-ph="School uniform" data-opts="fashion|a dress code|sportswear" data-answer="a dress code"></select> should become <select class="exam-select ans" data-ph="obligatory" data-opts="optional|popular|compulsory" data-answer="compulsory"></select>.</p></div>
+          <div class="para-out"></div></div>
+        <div class="para-card"><div class="para-n">Topic 3</div>
+          <div class="passage-box para-s"><p><select class="exam-select ans" data-ph="Studying" data-opts="learning|teaching|reading" data-answer="learning"></select> <select class="exam-select ans" data-ph="alone" data-opts="on your own|lonely|together" data-answer="on your own"></select> is <select class="exam-select ans" data-ph="more efficient" data-opts="more expensive|more difficult|more effective" data-answer="more effective"></select> than with <select class="exam-select ans" data-ph="a group of students" data-opts="teachers|classmates|a crowd" data-answer="classmates"></select>.</p></div>
+          <div class="para-out"></div></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Traps</div>
+          <ul>
+            <li><b>alone</b> = without other people; <b>lonely</b> = sad because you are alone. Not the same!</li>
+            <li><b>allowed, optional</b> are opposites: the meaning flips.</li>
+            <li><b>efficient</b> (no time or effort wasted) ≈ <b>effective</b> (it works). Close enough for a paraphrase.</li>
+          </ul>
+        </div></div>
+      </div>
+      <span class="book">📕 Хочу в Лицей! · Глава 4 · Задание 4</span>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 4 · Two columns, fast · Задание 5 · 8 min</div>
+      <h3>Phones at school</h3>
+      <p class="orig-instr">Задание 5. Заполни таблицы по каждой из тем эссе: сформулируй две противоположные точки зрения, приведи 2–3 аргумента в поддержку каждой позиции. Не забывай использовать перифраз!</p>
+      <div class="task-box"><div class="prompt">Using mobile phones at school should be prohibited. However, many people think differently.</div></div>
+      <p class="instr"><b>a.</b> Three minutes on the timer. Write each view as a sentence in your own words, then as many reasons as you can. Notes are fine.</p>
+      <div class="timer" data-sec="180" data-label="Brainstorm"></div>
+      <div class="two-col">
+        <div><div class="col-h plus">View 1</div>
+          <input class="cell" data-k="ph-v1" placeholder="Smartphones should not be allowed in…">
+          <input class="cell" data-k="ph-a1" placeholder="1 · because…"><input class="cell" data-k="ph-a2" placeholder="2 ·"><input class="cell" data-k="ph-a3" placeholder="3 ·"></div>
+        <div><div class="col-h minus">View 2</div>
+          <input class="cell" data-k="ph-v2" placeholder="Pupils should be able to keep…">
+          <input class="cell" data-k="ph-b1" placeholder="1 · because…"><input class="cell" data-k="ph-b2" placeholder="2 ·"><input class="cell" data-k="ph-b3" placeholder="3 ·"></div>
+      </div>
+      <p class="instr" style="margin-top:16px"><b>b.</b> Now sort eight arguments. Which view does each one support? Did you have it in your columns?</p>
+      <div class="quiz" id="qSort">
+        <div class="row"><span class="row-n">1</span><span class="row-q">A message or a game is always one tap away, so pupils lose concentration in lessons.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="for the ban"></select></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">Parents need to be able to reach their children in an emergency.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="against the ban"></select></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">A smartphone is also a dictionary, a calculator and an encyclopedia in one.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="against the ban"></select></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q">Without phones, pupils talk and play together at break instead of scrolling.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="for the ban"></select></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q">Teenagers have to learn to control their screen time themselves; a ban does not teach them that.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="against the ban"></select></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">Phones make cyberbullying and cheating in tests much easier.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="for the ban"></select></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q">Expensive phones get lost, broken or stolen at school, which causes conflicts.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="for the ban"></select></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q">A total ban is hard to enforce, and teachers waste lesson time checking pockets.</span><select class="exam-select ans" data-opts="for the ban|against the ban" data-answer="against the ban"></select></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Choose your best two</div>
+          <ul>
+            <li>For the ban: 1, 4, 6, 7 · against: 2, 3, 5, 8.</li>
+            <li>The 2026 plan wants <b>1 or 2 reasons</b> for each view. Mark the two strongest in each column: a strong reason is one you can explain and give an example for.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 5 · Your turn · 5 min</div>
+      <h3>School uniform</h3>
+      <div class="task-box"><div class="prompt">School uniform should become obligatory. However, many people think differently.</div></div>
+      <div class="timer" data-sec="180" data-label="Brainstorm"></div>
+      <div class="two-col">
+        <div><div class="col-h plus">View 1</div>
+          <input class="cell" data-k="un-v1" placeholder="All pupils should wear…">
+          <input class="cell" data-k="un-a1" placeholder="1 ·"><input class="cell" data-k="un-a2" placeholder="2 ·"><input class="cell" data-k="un-a3" placeholder="3 ·"></div>
+        <div><div class="col-h minus">View 2</div>
+          <input class="cell" data-k="un-v2" placeholder="Pupils should be free to…">
+          <input class="cell" data-k="un-b1" placeholder="1 ·"><input class="cell" data-k="un-b2" placeholder="2 ·"><input class="cell" data-k="un-b3" placeholder="3 ·"></div>
+      </div>
+      <details class="reading" style="margin-top:12px"><summary>Ideas to compare (open after the timer)</summary><div class="rd-body">
+        <div class="two-col">
+          <div><div class="col-h plus">A uniform for everyone</div><ul><li>Wearing a uniform saves time and arguments every morning.</li><li>Nobody competes over expensive brands, so poorer pupils feel equal.</li><li>It gives a feeling of belonging to the school.</li><li>On trips, pupils are easy to see and count.</li></ul></div>
+          <div><div class="col-h minus">Freedom to choose</div><ul><li>Clothes are a way for teenagers to express themselves.</li><li>A special uniform can be expensive, and children grow fast.</li><li>It can be uncomfortable in hot or cold weather.</li><li>It is not clear that a uniform improves results.</li></ul></div>
+        </div>
+      </div></details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Step 6 · The opinion sentence, for the conclusion · 5 min</div>
+      <h3>Задание 1 · Which opinion statement is the best?</h3>
+      <p class="orig-instr">Прочитай темы эссе и выбери, какая формулировка мнения автора — a, b, c или d — наиболее удачная. Поясни, почему.</p>
+      <div class="demo-note">By the official plan, your opinion is written in the <b>conclusion</b>. A good opinion sentence takes a clear side and does not copy the topic.</div>
+      <div class="quiz" id="qZ1">
+        <p class="topic-h">1 · There can be only one best friend.</p>
+        <div class="opts ans" data-answer="b">
+          <label><input type="radio" name="z1a" value="a"><b>a</b><span>In my opinion, there can be only one best friend.</span></label>
+          <label><input type="radio" name="z1a" value="b"><b>b</b><span>To my mind, a person might have as many true friends as possible.</span></label>
+          <label><input type="radio" name="z1a" value="c"><b>c</b><span>In my view, the more best friends you have, the better.</span></label>
+          <label><input type="radio" name="z1a" value="d"><b>d</b><span>As for me, our best friends help us a lot in life, they support us in difficult situations and give advice.</span></label>
+        </div>
+        <p class="topic-h">2 · Schools must prepare pupils for future life by teaching them practical skills like cooking or driving rather than focus on sciences.</p>
+        <div class="opts ans" data-answer="d">
+          <label><input type="radio" name="z1b" value="a"><b>a</b><span>I believe school should prepare us for future life teaching us things like driving and cooking.</span></label>
+          <label><input type="radio" name="z1b" value="b"><b>b</b><span>In my opinion, schools must prepare pupils for future life by teaching them practical skills like cooking or driving rather than focus on sciences.</span></label>
+          <label><input type="radio" name="z1b" value="c"><b>c</b><span>Personally, I support the idea that teaching sciences is very important.</span></label>
+          <label><input type="radio" name="z1b" value="d"><b>d</b><span>From my point of view, the main function of school is to give us knowledge in different academic fields rather than teach driving or cooking.</span></label>
+        </div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Clear side + new words</div>
+          <ul>
+            <li><b>1 → b:</b> a clear side, in new words (<i>as many true friends as possible</i>). <b>a</b> copies the topic; <b>c</b> is clear but repeats <i>best friends</i>; <b>d</b> is about what friends do, not about the question.</li>
+            <li><b>2 → d:</b> a clear side and the question paraphrased (<i>academic fields rather than driving or cooking</i>). <b>a</b> and <b>b</b> copy the topic; <b>c</b> does not answer the question.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <h3 style="margin-top:20px">Задание 3 · Clear or not clear?</h3>
+      <p class="orig-instr">Прочитай отрывки из эссе, написанных абитуриентами, и оцени, насколько успешно они справились с задачей формулирования своей точки зрения.</p>
+      <div class="demo-note">The topics are given in the 2026 form. Is the writer’s opinion clear?</div>
+      <div class="quiz" id="qZ3">
+        <p class="topic-h">Тема 1 · Studying alone is better than studying in a group of students. However, many people think differently.</p>
+        <div class="appl"><div class="a-txt">1. I do not agree with the statement because I think that studying in a group is much better.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="clear"></select></div></div>
+        <div class="appl"><div class="a-txt">2. From my point of view, studying alone is much better at least for two reasons and I would like to prove my opinion.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="clear"></select></div></div>
+        <div class="appl"><div class="a-txt">3. I agree with this statement. When you are alone, you can concentrate and nothing will distract you.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="clear"></select></div></div>
+        <p class="topic-h">Тема 2 · Parents are the best role models. However, many people think differently.</p>
+        <div class="appl"><div class="a-txt">1. I think it is a very difficult statement and I agree with this statement but not at all.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="not clear"></select></div></div>
+        <div class="appl"><div class="a-txt">2. So, in my opinion, parents are the best role models.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="clear"></select></div></div>
+        <div class="appl"><div class="a-txt">3. Luckily, I have mom and dad and they play the main roles for me. I would like to explain why.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="not clear"></select></div></div>
+        <div class="appl"><div class="a-txt">4. I cannot agree or disagree with the issue because all people have different parents.</div>
+          <div class="row"><span class="row-q">The opinion is…</span><select class="exam-select ans" data-opts="clear|not clear" data-answer="not clear"></select></div></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 The verdicts</div>
+          <ul>
+            <li><b>Тема 1:</b> all three take a side. But 2 wastes words (“I would like to prove my opinion”), and 1 repeats <i>studying in a group</i>.</li>
+            <li><b>Тема 2 · 1:</b> “I agree… but not at all”: which is it? <b>2:</b> clear, but the topic copied word for word. <b>3:</b> a family story, not an opinion; <i>mom and dad</i> is not neutral style. <b>4:</b> no opinion at all: in 2026 that is К1 = 1 («мнение автора отсутствует»).</li>
+          </ul>
+        </div></div>
+      </div>
+      <span class="book">📕 Хочу в Лицей! · Глава 4 · Задания 1, 3</span>
+
+      <h3 style="margin-top:20px">Your opinion on phones</h3>
+      <p class="instr">Pick your side for the phones essay and write the one sentence that will go into your conclusion. A clear side, your own words.</p>
+      <ul class="phrases">
+        <li>In my opinion, …</li>
+        <li>From my point of view, …</li>
+        <li>Personally, I believe that…</li>
+        <li>As far as I am concerned, …</li>
+      </ul>
+      <textarea class="free-write" data-k="op-phones" placeholder="From my point of view, smartphones…"></textarea>
+    </div>
+
+    <!-- EXTRA · Ch. 4 Зад. 2 -->
+    <div class="exercise" data-extra="x-z2topic">
+      <div class="exercise-label">More practice · Задание 2 <span class="extra-badge">Extra</span></div>
+      <h3>Guess the topic</h3>
+      <p class="orig-instr">Задание 2. Прочитай opinion statements из работ абитуриентов и определи тему эссе.</p>
+      <div class="quiz" id="qZ2">
+        <div class="row"><span class="row-n">1</span><span class="row-q"><i>In my opinion, there is nothing wrong about selling fast food in school canteens.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Fast food should be banned at school."></select></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q"><i>As for me, travelling around our home country has a greater educational potential than travelling abroad.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Travelling in your own country is better than travelling abroad."></select></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q"><i>From my point of view, giving homework to school children is a waste of time.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Homework is useless."></select></div>
+        <div class="row"><span class="row-n">4</span><span class="row-q"><i>Personally, I think that keeping pets is a great way to reduce stress levels.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Pets are good for people."></select></div>
+        <div class="row"><span class="row-n">5</span><span class="row-q"><i>As far as I am concerned, books still remain the best present.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Books are the best present."></select></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q"><i>To my mind, teenagers should ask for their parents’ opinion when choosing a career.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Teenagers should follow their parents’ advice when choosing a career."></select></div>
+        <div class="row"><span class="row-n">7</span><span class="row-q"><i>If you ask me, making new friends is easier than keeping them.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Making new friends is easier than keeping old ones."></select></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q"><i>To my mind, watching a movie is equivalent to reading a book.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Watching a film is as good as reading a book."></select></div>
+        <div class="row"><span class="row-n">9</span><span class="row-q"><i>In my opinion, mobile phones should be banned at schools.</i></span><select class="exam-select ans" data-opts="Homework is useless.|Mobile phones should be banned at school.|Books are the best present.|Fast food should be banned at school.|Watching a film is as good as reading a book.|Pets are good for people.|Travelling in your own country is better than travelling abroad.|Teenagers should follow their parents’ advice when choosing a career.|Making new friends is easier than keeping old ones." data-answer="Mobile phones should be banned at school."></select></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 Notice</div>
+          <ul>
+            <li>Most of these sentences paraphrase the topic (<i>a waste of time = useless</i>, <i>equivalent to = as good as</i>). Number 9 copies it: avoid that.</li>
+            <li><i>If you ask me</i> is fine when you speak, but too chatty for the essay.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 7 — HOMEWORK
+  ══════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-hw">
+
+    <div class="exercise">
+      <div class="exercise-label">Homework · about 60 min</div>
+      <h3>For Lesson 2.1</h3>
+      <ul class="hw-list" id="hwList">
+        <li><label><input type="checkbox"><span class="t">✍️ <b>Задание 5</b> (the book, Chapter 4): two columns for three topics below. Each view as a sentence in your own words, then 2–3 reasons.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">✍️ <b>Phones at school</b>: the introduction and the full plan of the essay (two views, two reasons and an example for each, your opinion for the conclusion).</span></label></li>
+        <li><label><input type="checkbox"><span class="t">🃏 <b>Deck 1 · School &amp; education</b>: the ✗ cards again, then <b>Test</b> mode. <a href="../flashcards.html?deck=g1">Open the deck →</a></span></label></li>
+        <li><label><input type="checkbox"><span class="t">🃏 <b>Grammar · Gerunds &amp; infinitives</b>: <b>Learn</b> until every card is mastered, then one <b>Test</b>. <a href="../flashcards.html?deck=gr1">Open the deck →</a></span></label></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Задание 5 · two columns</div>
+      <h3>Three topics</h3>
+      <p class="orig-instr">Задание 5. Заполни таблицы по каждой из тем эссе: сформулируй две противоположные точки зрения, приведи 2–3 аргумента в поддержку каждой позиции. Не забывай использовать перифраз!</p>
+      <div class="hw-topic">
+        <div class="topic-h">1 · Studying alone is more efficient than with a group of students.</div>
+        <div class="two-col">
+          <div><div class="col-h plus">View 1</div><input class="cell" data-k="hw5-1-v1" placeholder="Learning on your own…"><input class="cell" data-k="hw5-1-a1" placeholder="1 ·"><input class="cell" data-k="hw5-1-a2" placeholder="2 ·"><input class="cell" data-k="hw5-1-a3" placeholder="3 ·"></div>
+          <div><div class="col-h minus">View 2</div><input class="cell" data-k="hw5-1-v2" placeholder="Working with classmates…"><input class="cell" data-k="hw5-1-b1" placeholder="1 ·"><input class="cell" data-k="hw5-1-b2" placeholder="2 ·"><input class="cell" data-k="hw5-1-b3" placeholder="3 ·"></div>
+        </div>
+      </div>
+      <div class="hw-topic">
+        <div class="topic-h">2 · Boys and girls should attend separate schools.</div>
+        <div class="two-col">
+          <div><div class="col-h plus">View 1</div><input class="cell" data-k="hw5-2-v1" placeholder="…"><input class="cell" data-k="hw5-2-a1" placeholder="1 ·"><input class="cell" data-k="hw5-2-a2" placeholder="2 ·"><input class="cell" data-k="hw5-2-a3" placeholder="3 ·"></div>
+          <div><div class="col-h minus">View 2</div><input class="cell" data-k="hw5-2-v2" placeholder="…"><input class="cell" data-k="hw5-2-b1" placeholder="1 ·"><input class="cell" data-k="hw5-2-b2" placeholder="2 ·"><input class="cell" data-k="hw5-2-b3" placeholder="3 ·"></div>
+        </div>
+      </div>
+      <div class="hw-topic">
+        <div class="topic-h">3 · It is more important to keep your old friends than to make new ones.</div>
+        <div class="two-col">
+          <div><div class="col-h plus">View 1</div><input class="cell" data-k="hw5-3-v1" placeholder="…"><input class="cell" data-k="hw5-3-a1" placeholder="1 ·"><input class="cell" data-k="hw5-3-a2" placeholder="2 ·"><input class="cell" data-k="hw5-3-a3" placeholder="3 ·"></div>
+          <div><div class="col-h minus">View 2</div><input class="cell" data-k="hw5-3-v2" placeholder="…"><input class="cell" data-k="hw5-3-b1" placeholder="1 ·"><input class="cell" data-k="hw5-3-b2" placeholder="2 ·"><input class="cell" data-k="hw5-3-b3" placeholder="3 ·"></div>
+        </div>
+      </div>
+      <span class="book">📕 Хочу в Лицей! · Глава 4 · Задание 5</span>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-label">Phones at school · introduction + plan</div>
+      <h3>Get the essay ready to write</h3>
+      <div class="task-box">
+        <div>Write an opinion essay on the following topic:</div>
+        <div class="prompt">Mobile phones should be banned at school. However, many people think differently.</div>
+        <div><b>Discuss both these views and give your own opinion.</b></div>
+        <div style="margin-top:6px">Today write <b>1. Introduction</b> in full, and the <b>plan</b> of the rest.</div>
+      </div>
+      <p class="instr"><b>1. Introduction</b>: state the problem; identify the two opinions given in the task.</p>
+      <textarea class="free-write" data-k="hw-intro" data-wc="intro" placeholder="Nowadays almost every pupil… It is a debatable issue whether… Some people believe that…, while others…"></textarea>
+      <p class="instr" style="margin-top:14px"><b>2. Main body, as a plan</b>: the two strongest reasons for each view (from class), and an example for each.</p>
+      <div class="two-col">
+        <div><div class="col-h plus">Body paragraph 1 · view 1</div>
+          <input class="cell" data-k="hw-p-v1" placeholder="The view in your own words">
+          <input class="cell" data-k="hw-p-a1" placeholder="Reason 1"><input class="cell" data-k="hw-p-e1" placeholder="Example">
+          <input class="cell" data-k="hw-p-a2" placeholder="Reason 2"><input class="cell" data-k="hw-p-e2" placeholder="Example"></div>
+        <div><div class="col-h minus">Body paragraph 2 · view 2</div>
+          <input class="cell" data-k="hw-p-v2" placeholder="The view in your own words">
+          <input class="cell" data-k="hw-p-b1" placeholder="Reason 1"><input class="cell" data-k="hw-p-f1" placeholder="Example">
+          <input class="cell" data-k="hw-p-b2" placeholder="Reason 2"><input class="cell" data-k="hw-p-f2" placeholder="Example"></div>
+      </div>
+      <p class="instr" style="margin-top:14px"><b>3. Conclusion</b>: your opinion, in one sentence (from class, improved if you like).</p>
+      <input class="cell" data-k="hw-p-op" placeholder="From my point of view, …">
+      <ul class="check-list" id="hwCheck" style="margin-top:12px">
+        <li><label><input type="checkbox"><span class="t">Introduction: the problem and both opinions, no “I think”.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I did not copy the task: <i>mobile phones → smartphones, banned → not allowed, prohibited…</i></span></label></li>
+        <li><label><input type="checkbox"><span class="t">Two reasons for <b>each</b> view, each with an example.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">At least two of today’s patterns: an <i>-ing</i> subject, <i>allow sb to</i>, <i>prevent sb from -ing</i>, <i>make sb do</i>.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">My opinion is clear and waits for the conclusion.</span></label></li>
+      </ul>
+    </div>
+
+    <!-- EXTRA · Ch. 9 Зад. 7, the rest -->
+    <div class="exercise" data-extra="x-z7rest">
+      <div class="exercise-label">More practice · Глава 9 · Задание 7 <span class="extra-badge">Extra</span></div>
+      <h3>Twelve more gerunds and infinitives</h3>
+      <p class="orig-instr">Задание 7. Заполни пропуски герундием или инфинитивом.</p>
+      <div class="quiz" id="qZ7rest">
+        <div class="row"><span class="row-n">1</span><span class="row-q">It triggered your allergy, which — I can’t help <span class="stem">TO SAY</span> <input class="blank ans" data-answer="saying" autocomplete="off" spellcheck="false"> this — was the root of all your problems.</span></div>
+        <div class="row"><span class="row-n">2</span><span class="row-q">If you want <span class="stem">TO ENTER</span> <input class="blank ans" data-answer="to enter" autocomplete="off" spellcheck="false"> one of the best universities in Russia, you should <span class="stem">HAVE</span> <input class="blank ans" data-answer="have" autocomplete="off" spellcheck="false"> a school-leaving certificate and <span class="stem">TO PASS</span> <input class="blank ans" data-answer="pass" autocomplete="off" spellcheck="false"> Russian State Exams with flying colours.</span></div>
+        <div class="row"><span class="row-n">3</span><span class="row-q">I refuse <span class="stem">TO BELIEVE</span> <input class="blank ans" data-answer="to believe" autocomplete="off" spellcheck="false"> that we cannot reach a compromise.</span></div>
+        <div class="row"><span class="row-n">6</span><span class="row-q">It’s not something I would ever recommend <span class="stem">TO DO</span> <input class="blank ans" data-answer="doing" autocomplete="off" spellcheck="false"> under any other circumstances.</span></div>
+        <div class="row"><span class="row-n">8</span><span class="row-q">If you don’t mind <span class="stem">TO WAIT</span> <input class="blank ans" data-answer="waiting" autocomplete="off" spellcheck="false"> a few minutes, we can <span class="stem">TO CHECK</span> <input class="blank ans" data-answer="check" autocomplete="off" spellcheck="false"> our records for you.</span></div>
+        <div class="row"><span class="row-n">9</span><span class="row-q">Once in a while we all should <span class="stem">TO REASSESS</span> <input class="blank ans" data-answer="reassess" autocomplete="off" spellcheck="false"> our life and learn how <span class="stem">TO USE</span> <input class="blank ans" data-answer="to use" autocomplete="off" spellcheck="false"> stress to our advantage.</span></div>
+        <div class="row"><span class="row-n">10</span><span class="row-q">I love <span class="stem">TO WATCH</span> <input class="blank ans" data-answer="watching|to watch" autocomplete="off" spellcheck="false"> movies that make me <span class="stem">TO THINK</span> <input class="blank ans" data-answer="think" autocomplete="off" spellcheck="false">.</span></div>
+        <div class="row"><span class="row-n">11</span><span class="row-q">Moscow and St Petersburg appear <span class="stem">TO BE</span> <input class="blank ans" data-answer="to be" autocomplete="off" spellcheck="false"> in some kind of rivalry with one another.</span></div>
+        <div class="row"><span class="row-n">14</span><span class="row-q">We really do enjoy <span class="stem">TO HELP</span> <input class="blank ans" data-answer="helping" autocomplete="off" spellcheck="false"> people.</span></div>
+        <div class="row"><span class="row-n">15</span><span class="row-q">Please do not hesitate <span class="stem">TO LET</span> <input class="blank ans" data-answer="to let" autocomplete="off" spellcheck="false"> me <span class="stem">TO KNOW</span> <input class="blank ans" data-answer="know" autocomplete="off" spellcheck="false"> if any of my words made you <span class="stem">TO FEEL</span> <input class="blank ans" data-answer="feel" autocomplete="off" spellcheck="false"> uncomfortable.</span></div>
+        <div class="row"><span class="row-n">17</span><span class="row-q">I don’t feel like <span class="stem">TO GO</span> <input class="blank ans" data-answer="going" autocomplete="off" spellcheck="false"> to the match with you today.</span></div>
+        <div class="row"><span class="row-n">19</span><span class="row-q">Next year promises <span class="stem">TO BE</span> <input class="blank ans" data-answer="to be" autocomplete="off" spellcheck="false"> one of the most fruitful ones!</span></div>
+        <div class="after-check"><div class="why">
+          <div class="why-h">🔎 The ones to remember</div>
+          <ul>
+            <li><b>can’t help, mind, recommend, enjoy, feel like</b> + <i>-ing</i>.</li>
+            <li><b>let, make, should, can</b> + verb without <i>to</i>: <i>let me know, make me think, made you feel</i>.</li>
+            <li><b>love</b> + <i>-ing</i> or <i>to</i>: both are correct.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- EXTRA · recorded monologue -->
+    <div class="exercise" data-extra="x-rec">
+      <div class="exercise-label">Speaking · record it <span class="extra-badge">Extra</span></div>
+      <h3>“Studying abroad”, recorded</h3>
+      <p class="instr">Record your monologue “Studying abroad” (up to 2 minutes): an opening sentence, all three points with a reason or an example, a closing sentence, and at least one <i>I’d rather</i> or <i>I’d prefer</i>. Send it to me as a voice message.</p>
+      <ul class="check-list" id="recCheck">
+        <li><label><input type="checkbox"><span class="t">I recorded it and sent it.</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:30px"><button class="btn btn-ghost" onclick="resetAll()">Clear my answers on this page</button></p>
+</div>
+
+<div class="save-indicator" id="saveIndicator">✓ Saved</div>
+
+<script>
+const LESSON_KEY = 'lesson-1-3';
+let data = {};
+try { data = JSON.parse(localStorage.getItem(LESSON_KEY)) || {}; } catch(e) {}
+
+function save(patch) {
+  Object.assign(data, patch);
+  try { localStorage.setItem(LESSON_KEY, JSON.stringify(data)); } catch(e) {}
+  const el = document.getElementById('saveIndicator');
+  el.classList.add('show');
+  clearTimeout(save.t);
+  save.t = setTimeout(() => el.classList.remove('show'), 1400);
+}
+
+// ── TABS ───────────────────────────────────────────────────────
+function showTab(name) {
+  const btn = document.querySelector('.tab-btn[onclick*="\'' + name + '\'"]');
+  if (!btn) return;
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function switchTab(name) {
+  showTab(name);
+  save({ activeTab: name });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// ── BUILD THE CONTROLS ─────────────────────────────────────────
+const QUIZZES = [...document.querySelectorAll('.quiz')];
+QUIZZES.forEach((q, qi) => {
+  q.id = q.id || ('q' + qi);
+  q.querySelectorAll('.ans').forEach((el, i) => { el.dataset.key = q.id + '-' + i; });
+});
+document.querySelectorAll('select.ans').forEach(sel => {
+  const blank = document.createElement('option');
+  blank.value = ''; blank.textContent = '—';
+  sel.appendChild(blank);
+  sel.dataset.opts.split('|').forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+  if (data[sel.dataset.key] !== undefined) sel.value = data[sel.dataset.key];
+  const paint = () => sel.classList.toggle('filled', !!sel.value);
+  sel.addEventListener('change', () => { save({ [sel.dataset.key]: sel.value }); paint(); });
+  paint();
+});
+document.querySelectorAll('input.blank.ans').forEach(inp => {
+  if (data[inp.dataset.key] !== undefined) inp.value = data[inp.dataset.key];
+  inp.addEventListener('input', () => save({ [inp.dataset.key]: inp.value }));
+  inp.placeholder = inp.placeholder || '…';
+});
+// one-choice cards: the value is the checked radio
+const optVal = box => { const r = box.querySelector('input:checked'); return r ? r.value : ''; };
+document.querySelectorAll('.opts.ans').forEach(box => {
+  const v = data[box.dataset.key];
+  if (v) { const r = box.querySelector('input[value="' + v + '"]'); if (r) r.checked = true; }
+  box.querySelectorAll('input').forEach(r => r.addEventListener('change', () => save({ [box.dataset.key]: optVal(box) })));
+});
+
+
+// ── WARM-UP DECK: would you rather…? one card at a time (not scored; the hidden selects keep the choices for sync.js) ──
+(function () {
+  const deck = document.getElementById('wrDeck'); if (!deck) return;
+  const cards = [...deck.querySelectorAll('.wr-card')], sels = cards.map(c => c.querySelector('select'));
+  sels.forEach(sel => { if (data[sel.dataset.key]) sel.value = data[sel.dataset.key]; });
+  const stage = document.createElement('div'); stage.className = 'wr-stage'; deck.appendChild(stage);
+  const firstOpen = () => { const i = sels.findIndex(s => !s.value); return i < 0 ? cards.length : i; };
+  let cur = firstOpen();
+  const side = (c, k) => c.dataset[k].split('|');
+  const dots = () => '<span class="wu-dots">' + cards.map((c, i) => '<i class="' + (i === cur ? 'now' : sels[i].value ? 'ok' : '') + '"></i>').join('') + '</span>';
+  function render() {
+    if (cur >= cards.length) {
+      stage.innerHTML = '<div class="wu-card"><div class="wu-top"><span>Your choices</span>' + dots() + '</div>' +
+        '<div class="wu-sum">You’d rather…</div><ul class="wu-list">' + cards.map((c, i) => { const [e, t] = side(c, sels[i].value || 'a'); return '<li>' + e + ' ' + t + '</li>'; }).join('') + '</ul>' +
+        '<button type="button" class="btn btn-ghost wu-again">Play again ↺</button></div>';
+      stage.querySelector('.wu-again').onclick = () => { const patch = {}; sels.forEach(s => { s.value = ''; patch[s.dataset.key] = undefined; }); save(patch); cur = 0; render(); };
+      return;
+    }
+    const c = cards[cur], v = sels[cur].value, [ea, ta] = side(c, 'a'), [eb, tb] = side(c, 'b');
+    const opt = (k, e, t) => '<button type="button" class="wr-opt' + (v === k ? ' on' : '') + '" data-v="' + k + '"' + (v ? ' disabled' : '') + '><span class="em">' + e + '</span><span class="tx">' + t + '</span></button>';
+    let html = '<div class="wu-card"><div class="wu-top"><span>Card ' + (cur + 1) + ' of ' + cards.length + '</span>' + dots() + '</div>' +
+      '<div class="wr-q">Would you rather…</div><div class="wr-pair">' + opt('a', ea, ta) + '<span class="wr-or">or</span>' + opt('b', eb, tb) + '</div>';
+    if (v) html += '<p class="wr-say">🗣 Say why: “I’d rather… because…” / “I’d prefer to… because…”</p><div class="wu-res">' + c.querySelector('.wr-why').innerHTML + '</div>' +
+      '<button type="button" class="btn btn-primary wu-next">' + (cur + 1 < cards.length ? 'Next card →' : 'See my choices →') + '</button>';
+    stage.innerHTML = html + '</div>';
+    stage.querySelectorAll('.wr-opt:not([disabled])').forEach(b => b.onclick = () => { sels[cur].value = b.dataset.v; save({ [sels[cur].dataset.key]: b.dataset.v }); render(); });
+    const n = stage.querySelector('.wu-next'); if (n) n.onclick = () => { cur++; render(); };
+  }
+  sels.forEach(s => s.addEventListener('change', () => { cur = firstOpen(); render(); }));   // teacher's live view
+  render();
+})();
+
+// ── TAP-TO-CHOOSE: short dropdowns become buttons; a dropdown inside a sentence becomes a slot that fills in ──
+document.querySelectorAll('select.ans').forEach(sel => {
+  const opts = sel.dataset.opts.split('|'), longest = Math.max(...opts.map(o => o.length));
+  if (!((opts.length <= 5 && longest <= 28) || (opts.length <= 4 && longest <= 50))) return;
+  const inline = !!sel.closest('.row-q, .passage-box p');
+  const chips = document.createElement('div');
+  chips.className = 'chips' + (!inline && longest <= 5 ? ' solo' : '');
+  opts.forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o; b.dataset.v = o; chips.appendChild(b); });
+  if (inline) {
+    const slot = document.createElement('span'); slot.className = 'slot';
+    sel.replaceWith(slot); slot.appendChild(sel); sel._label = slot.appendChild(document.createElement('b'));
+    sel._slot = slot;
+    if (sel.dataset.ph) slot.dataset.orig = sel.dataset.ph;
+    if (sel.closest('.passage-box p')) {
+      // a gap in a text: its choices pop up right under the gap, not at the end of the paragraph
+      chips.className = 'chips pop'; slot.classList.add('has-pop'); slot.appendChild(chips);
+      slot.addEventListener('click', e => {
+        if (e.target.closest('.chip')) return;
+        const open = !slot.classList.contains('open');
+        document.querySelectorAll('.slot.open').forEach(o => o.classList.remove('open'));
+        if (!open) return;
+        slot.classList.add('open'); chips.style.marginLeft = '0px';
+        const r = chips.getBoundingClientRect(), pad = 10;
+        if (r.right > window.innerWidth - pad) chips.style.marginLeft = (window.innerWidth - pad - r.right) + 'px';
+        else if (r.left < pad) chips.style.marginLeft = (pad - r.left) + 'px';
+      });
+    } else (sel.closest('.row') || slot.closest('p') || slot.parentNode).appendChild(chips);
+  } else { sel.style.display = 'none'; sel.after(chips); }
+  sel._chips = chips;
+  const paint = () => {
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.v === sel.value));
+    if (sel._slot) { sel._label.textContent = sel.value || sel.dataset.ph || '?'; sel._slot.classList.toggle('empty', !sel.value); sel._slot.classList.toggle('filled', !!sel.value); }
+  };
+  chips.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || sel.disabled) return;
+    sel.value = c.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    if (sel._slot) sel._slot.classList.remove('open');
+  });
+  sel.addEventListener('change', paint);
+  sel._paint = paint; paint();
+});
+// paraphrase cards: the sentence in her new words, under the original
+document.querySelectorAll('.para-card').forEach(card => {
+  const src = card.querySelector('.para-s p'), out = card.querySelector('.para-out'), sels = [...src.querySelectorAll('select')];
+  const draw = () => {
+    let html = '', done = 0;
+    src.childNodes.forEach(n => {
+      if (n.nodeType === 3) html += n.textContent.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      else if (n.classList && n.classList.contains('slot')) { const sel = n.querySelector('select'); if (sel.value) done++; html += sel.value ? '<b>' + sel.value + '</b>' : '<i>' + sel.dataset.ph + '</i>'; }
+    });
+    html = html.replace(/^\s*(<b>)?([a-z])/, (m, b, ch) => (b || '') + ch.toUpperCase());
+    out.innerHTML = '<span class="po-h">' + (done === sels.length ? '✍️ In your words:' : 'Your sentence so far:') + '</span> ' + html;
+    out.classList.toggle('done', done === sels.length);
+  };
+  sels.forEach(sel => { sel.addEventListener('change', draw); const p0 = sel._paint; sel._paint = () => { p0(); draw(); }; });
+  draw();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.slot.open')) document.querySelectorAll('.slot.open').forEach(o => o.classList.remove('open')); });
+// typed gaps grow with what she writes
+document.querySelectorAll('input.blank:not(.long)').forEach(inp => {
+  const base = inp.classList.contains('short') ? 6 : 9;
+  const fit = () => { inp.style.width = Math.max(base, inp.value.length + 2) + 'ch'; };
+  inp.addEventListener('input', fit); fit();
+});
+
+// ── MARKING ────────────────────────────────────────────────────
+// typed answers: capitals, curly apostrophes, punctuation and extra spaces don't matter; spelling does
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"“”]/g, ' ').replace(/\s+/g, ' ').trim();
+function mark(el) {
+  const keys = el.dataset.answer.split('|');
+  if (el.classList.contains('opts')) {
+    const v = optVal(el), ok = v === keys[0];
+    el.classList.add(ok ? 'correct' : 'wrong');
+    el.querySelectorAll('label').forEach(l => {
+      const r = l.querySelector('input'); r.disabled = true;
+      l.classList.toggle('is-key', r.value === keys[0]);
+      l.classList.toggle('is-bad', r.checked && !ok);
+    });
+    return ok ? 1 : 0;
+  }
+  const ok = el.tagName === 'SELECT' ? keys.includes(el.value) : keys.some(k => norm(k) === norm(el.value));
+  el.classList.add(ok ? 'correct' : 'wrong');
+  if (el._chips) {
+    el._chips.querySelectorAll('.chip').forEach(c => { c.classList.toggle('key', c.dataset.v === keys[0]); c.classList.toggle('ok', ok && c.dataset.v === el.value); c.classList.toggle('no', !ok && c.dataset.v === el.value); });
+    if (el._slot) el._slot.classList.add(ok ? 'correct' : 'wrong');
+    if (el._slot && el._chips.classList.contains('pop') && !ok) el._slot.insertAdjacentHTML('afterend', '<span class="key">' + keys[0] + '</span>');
+  } else if (!ok) el.insertAdjacentHTML('afterend', '<span class="key">' + keys[0] + '</span>');
+  el.disabled = true;
+  return ok ? 1 : 0;
+}
+function unmark(el) {
+  el.classList.remove('correct', 'wrong');
+  if (el.classList.contains('opts')) {
+    el.querySelectorAll('label').forEach(l => { l.classList.remove('is-key', 'is-bad'); const r = l.querySelector('input'); r.disabled = false; r.checked = false; });
+    return;
+  }
+  el.disabled = false; el.value = '';
+  if (el.tagName === 'SELECT') el.classList.remove('filled');
+  if (el._chips) { el._chips.querySelectorAll('.chip').forEach(c => c.classList.remove('key', 'ok', 'no')); if (el._slot) el._slot.classList.remove('correct', 'wrong'); el._paint(); }
+  const after = el._slot || el;
+  if (after.nextElementSibling && after.nextElementSibling.classList.contains('key')) after.nextElementSibling.remove();
+}
+
+// ── CHECK / TRY AGAIN ──────────────────────────────────────────
+QUIZZES.forEach(q => {
+  const foot = document.createElement('div');
+  foot.className = 'quiz-foot';
+  foot.innerHTML = '<button class="btn btn-primary">Check ✓</button>' +
+                   '<button class="btn btn-ghost" style="display:none">Try again ↺</button>' +
+                   '<span class="q-result"></span>';
+  const after = q.querySelector(':scope > .after-check');
+  after ? q.insertBefore(foot, after) : q.appendChild(foot);
+  const [bCheck, bRetry] = foot.querySelectorAll('button');
+  bCheck.addEventListener('click', () => checkQuiz(q, true));
+  bRetry.addEventListener('click', () => retryQuiz(q));
+  q._foot = foot;
+});
+function checkQuiz(q, doSave) {
+  const els = [...q.querySelectorAll('.ans')];
+  const got = q.classList.contains('card-quiz') ? els.filter(el => el.classList.contains('correct')).length : els.reduce((a, el) => a + mark(el), 0), max = els.length;
+  const res = q._foot.querySelector('.q-result');
+  res.textContent = got + ' / ' + max + (got === max ? ' — perfect! 🎉' : '');
+  res.className = 'q-result ' + (got === max ? 'full' : got === 0 ? 'zero' : 'part');
+  q._foot.children[0].style.display = 'none';
+  q._foot.children[1].style.display = '';
+  q.classList.add('checked');
+  q._score = [got, max];
+  if (doSave) save({ ['chk-' + q.id]: true });
+  updateProgress();
+}
+function retryQuiz(q) {
+  const patch = { ['chk-' + q.id]: false };
+  q.querySelectorAll('.ans').forEach(el => { unmark(el); patch[el.dataset.key] = undefined; });
+  q._foot.querySelector('.q-result').textContent = '';
+  q._foot.children[0].style.display = '';
+  q._foot.children[1].style.display = 'none';
+  q.classList.remove('checked');
+  q._score = null;
+  save(patch);
+  updateProgress();
+}
+// locked extras (hidden from the student) don't count
+const live = q => !q.dataset.noscore && !q.closest('[data-extra]:not(.unlocked)');
+function updateProgress() {
+  const all = QUIZZES.filter(live), done = all.filter(q => q._score);
+  const got = done.reduce((a, q) => a + q._score[0], 0);
+  const max = done.reduce((a, q) => a + q._score[1], 0);
+  document.getElementById('pgCount').textContent = done.length + ' / ' + all.length;
+  document.getElementById('pgScore').textContent = got + ' / ' + max;
+  document.getElementById('pgFill').style.width = (all.length ? done.length / all.length * 100 : 0) + '%';
+}
+window.updateScoreBar = updateProgress;   // sync.js calls it when the teacher opens or hides an extra
+
+
+// ── CARD QUIZ: one sentence at a time (each card is checked on its own; the score comes at the end) ──
+const CARD_QUIZZES = [...document.querySelectorAll('.quiz.card-quiz')];
+CARD_QUIZZES.forEach(q => {
+  const rows = [...q.querySelectorAll(':scope > .row')], els = rows.map(r => r.querySelector('.ans'));
+  const stage = document.createElement('div'); stage.className = 'cq-stage'; q.prepend(stage);
+  const done = i => !!data['card-' + els[i].dataset.key];
+  rows.forEach((r, i) => { if (done(i)) mark(els[i]); });
+  const firstOpen = () => { const i = rows.findIndex((r, k) => !done(k)); return i < 0 ? rows.length : i; };
+  let cur = firstOpen();
+  const ok = i => els[i].classList.contains('correct');
+  const dots = () => '<span class="cq-dots">' + rows.map((r, i) => '<i class="' + (i === cur ? 'now' : done(i) ? (ok(i) ? 'ok' : 'no') : '') + '"></i>').join('') + '</span>';
+  function render() {
+    rows.forEach(r => q.appendChild(r));                       // every row back in its place (hidden)
+    if (cur >= rows.length) {
+      const got = rows.filter((r, i) => ok(i)).length;
+      stage.innerHTML = '<div class="cq-top"><span>All ' + rows.length + ' sentences</span>' + dots() + '</div>' +
+        '<div class="cq-sum">' + got + ' of ' + rows.length + ' right' + (got === rows.length ? ' 🎉' : '') + '</div>' +
+        '<ul class="cq-list">' + rows.map((r, i) => '<li>' + (ok(i) ? '✅ ' : '❌ ') + r.querySelector('.cq-wrong').innerHTML + ' → <b>' + (els[i].dataset.show || els[i].dataset.answer.split('|')[0]) + '</b></li>').join('') + '</ul>' +
+        '<button type="button" class="btn btn-ghost cq-again">Try again ↺</button>';
+      stage.querySelector('.cq-again').onclick = () => {
+        const patch = {}; els.forEach(e => patch['card-' + e.dataset.key] = undefined); save(patch);
+        els.forEach(e => { data['card-' + e.dataset.key] = undefined; });
+        retryQuiz(q); cur = 0; render();
+      };
+      if (!q._score) checkQuiz(q, true);
+      return;
+    }
+    const r = rows[cur], el = els[cur];
+    stage.innerHTML = '<div class="cq-top"><span>Sentence ' + (cur + 1) + ' of ' + rows.length + '</span>' + dots() + '</div><div class="cq-label">' + (q.dataset.label || 'Correct or improve this sentence') + '</div>';
+    stage.appendChild(r);
+    const tail = document.createElement('div'); stage.appendChild(tail);
+    if (!done(cur)) {
+      tail.innerHTML = '<div class="cq-btns"><button type="button" class="btn btn-primary">Check ✓</button></div>';
+      const go = () => { if (!el.value.trim()) { el.focus(); return; } mark(el); save({ ['card-' + el.dataset.key]: true }); render(); };
+      tail.querySelector('button').onclick = go;
+      el.onkeydown = e => { if (e.key === 'Enter') go(); };
+      setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 50);
+    } else {
+      const better = el.dataset.show || el.dataset.answer.split('|')[0];
+      tail.innerHTML = '<div class="cq-res"><div class="v ' + (ok(cur) ? 'ok">✅ Right!' : 'no">❌ Not quite. A better version:') + '</div>' +
+        (ok(cur) ? '' : '<div class="better">' + better + '</div>') + '<div>' + r.dataset.why + '</div></div>' +
+        '<div class="cq-btns"><button type="button" class="btn btn-primary">' + (cur + 1 < rows.length ? 'Next sentence →' : 'See my score →') + '</button></div>';
+      tail.querySelector('button').onclick = () => { cur++; render(); };
+    }
+  }
+  q._render = () => { cur = firstOpen(); render(); };
+  els.forEach(e => e.addEventListener('input', () => { if (document.documentElement.classList.contains('watching')) q._render(); }));
+  render();
+});
+
+// ── TIMERS (not saved): Start / Pause / Reset ──────────────────
+document.querySelectorAll('.timer[data-sec]').forEach(tm => {
+  const limit = +tm.dataset.sec;
+  let left = limit, tick = null;
+  tm.innerHTML = '<span class="tm-label">⏱ ' + tm.dataset.label + '</span><span class="tm-clock"></span>' +
+                 '<button type="button" class="btn btn-primary">Start</button><button type="button" class="btn btn-ghost">Reset</button><span class="tm-msg"></span>';
+  const clock = tm.querySelector('.tm-clock'), [bGo, bReset] = tm.querySelectorAll('button'), msg = tm.querySelector('.tm-msg');
+  const paint = () => { clock.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); };
+  const stop = () => { clearInterval(tick); tick = null; tm.classList.remove('running'); bGo.textContent = left < limit && left > 0 ? 'Go on' : 'Start'; };
+  bGo.addEventListener('click', () => {
+    if (tick) { stop(); return; }
+    if (left <= 0) return;
+    tm.classList.add('running'); bGo.textContent = 'Pause';
+    tick = setInterval(() => {
+      left--; paint();
+      if (left <= 0) { stop(); tm.classList.add('over'); msg.textContent = '⏰ Time!'; }
+    }, 1000);
+  });
+  bReset.addEventListener('click', () => { stop(); left = limit; tm.classList.remove('over'); msg.textContent = ''; paint(); bGo.textContent = 'Start'; });
+  paint();
+});
+
+// ── CHECKLISTS, NOTES, FREE WRITING (saved, not marked) ────────
+[['#spCheck', 'sp-'], ['#hwList', 'hw-'], ['#hwCheck', 'hwc-'], ['#recCheck', 'rec-']].forEach(([sel, pre]) => {
+  document.querySelectorAll(sel + ' input').forEach((c, i) => {
+    c.checked = !!data[pre + i];
+    c.closest('li').classList.toggle('done', c.checked);
+    c.addEventListener('change', () => { save({ [pre + i]: c.checked }); c.closest('li').classList.toggle('done', c.checked); });
+  });
+});
+document.querySelectorAll('input[data-k], textarea[data-k]').forEach(t => {
+  t.value = data[t.dataset.k] || '';
+  t.addEventListener('input', () => save({ [t.dataset.k]: t.value }));
+});
+// live word count under an introduction
+document.querySelectorAll('textarea[data-wc="intro"]').forEach(t => {
+  const line = document.createElement('p');
+  line.className = 'wc-line';
+  t.after(line);
+  const paint = () => {
+    const n = t.value.trim().split(/\s+/).filter(w => /[A-Za-z]/.test(w)).length;
+    line.textContent = n + ' words' + (n ? (n >= 25 && n <= 45 ? ' · a good length for an introduction' : n < 25 ? ' · a bit short for an introduction' : ' · long: leave words for the body') : '');
+    line.className = 'wc-line' + (n ? (n >= 25 && n <= 45 ? ' ok' : ' off') : '');
+  };
+  t.addEventListener('input', paint); paint();
+});
+// ── REVIEW: the copy detector (words taken from the task light up) ──
+(function () {
+  const inp = document.getElementById('copyIn'), out = document.getElementById('copyView'); if (!inp) return;
+  if (!inp.value) {   // her homework introduction from Lesson 1.2, if it was written on this device
+    try { const old = JSON.parse(localStorage.getItem('lesson-1-2')) || {}; if (old['hw-intro']) { inp.value = old['hw-intro']; save({ 'rev-intro': inp.value }); } } catch (e) {}
+  }
+  const KEY = /^(stud(y|ies|ied|ying)|alone|efficient(ly)?|efficiency|groups?)$/i;
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const paint = () => {
+    const t = inp.value; if (!t.trim()) { out.innerHTML = ''; return; }
+    let n = 0;
+    const html = esc(t).replace(/[A-Za-z’']+/g, w => KEY.test(w) ? (n++, '<mark>' + w + '</mark>') : w).replace(/\n/g, '<br>');
+    out.innerHTML = html + '<span class="cv-count ' + (n <= 1 ? 'ok' : 'off') + '">' + (n ? n + ' word' + (n > 1 ? 's' : '') + ' from the task' + (n <= 1 ? ': fine' : ': change them') : 'No words copied from the task 🎉') + '</span>';
+  };
+  inp.addEventListener('input', paint); paint();
+})();
+
+function resetAll() {
+  if (!confirm('Clear every answer on this page (flashcard progress stays)?')) return;
+  try { localStorage.removeItem(LESSON_KEY); } catch(e) {}
+  location.reload();
+}
+
+// ── INIT ───────────────────────────────────────────────────────
+if (data.activeTab) showTab(data.activeTab);
+QUIZZES.forEach(q => { if (data['chk-' + q.id] && !q.classList.contains('card-quiz')) checkQuiz(q, false); });
+updateProgress();
+document.addEventListener('DOMContentLoaded', updateProgress);
+</script>
+
+<script src="../flashcards.js"></script>
+<script src="../dictionary.js"></script>
+</body>
+</html>

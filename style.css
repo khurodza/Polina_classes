@@ -789,6 +789,16 @@ body.dict-open { overflow: hidden; }
 /* self-test: translations blurred until tapped */
 .fc-list-test .fc-word-tr { filter: blur(6px); cursor: pointer; user-select: none; }
 .fc-list-test .fc-word-tr.peek { filter: none; }
+/* grammar decks: the verb + what follows it */
+.fc-g-cue { font-family: 'Fraunces', Georgia, serif; }
+.fc-g-plus { color: var(--muted); font-weight: 600; margin-left: 6px; }
+.fc-g-ans { color: var(--primary-dk); }
+.fc-g-sent { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.6; margin: 6px 0 4px; }
+.fc-g-gap { display: inline-block; min-width: 4em; border-bottom: 2.5px dashed #C9A030; color: transparent; background: rgba(201,160,48,.18); border-radius: 4px 4px 0 0; }
+.fc-tq-ask .fc-g-gap { min-width: 3em; }
+.fc-opt b, .fc-tq-opt b { color: var(--primary-dk); }
+.fc-gram-list.fc-list-test .fc-word:not(.peeked) .fc-word-note { filter: blur(5px); user-select: none; }
+.fc-word-top .fc-word-tr { display: inline; font-weight: inherit; font-size: inherit; margin: 0; padding: 0; background: none; }
 
 /* =================================================================
    QUESTION CARDS WITH ANSWER TILES (choices.js) — practice lessons

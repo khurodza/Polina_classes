@@ -82,6 +82,15 @@
 
     /* ---- culture-figure decks: quiz the CONTENT of the cards, not the Russian name ---- */
     const PERSON = cards.some(c => c.keys || c.bio);
+    /* grammar decks (kind: 'grammar'): every card is a verb (cue: "avoid") + what follows it (after: "doing").
+       The questions never ask the meaning: "avoid + ?" → doing / to do / do, and the gap in a sentence: "I avoid ___ (do) it." */
+    const GRAM = deck.kind === 'grammar';
+    const gn = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"“”()]/g, ' ').replace(/\s+/g, ' ').trim();   // keeps "to"
+    const gEnds = c => c.after === 'from doing' ? ['from doing', 'to do', 'doing'] : ['doing', 'to do', 'do'];
+    const gFillOK = (c, typed) => [c.f, ...(c.alt || [])].some(v => gn(v) === gn(typed));
+    const gCue = c => '<span class="fc-g-cue">' + esc(c.cue) + '</span> <span class="fc-g-plus">+ …</span>';
+    const gSentence = c => esc(c.g).replace('___', '<span class="fc-g-gap">_____</span>');
+    const gKey = c => '<b>' + esc(c.cue) + ' + ' + esc(c.after) + '</b> · ' + esc(c.e) + (c.n ? '<br>💡 ' + esc(c.n) : '');
     const nameBits = c => c.w.replace(/^the\s+/i, '').split(/[\s.]+/).filter(x => x.length > 2 && !/^(van|von|de|sisters)$/i.test(x));
     const mask = (c, txt) => nameBits(c).reduce((t, b) => t.replace(new RegExp(b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*', 'gi'), '___'), txt);
     const keyName = k => Array.isArray(k) ? k[0] : k;
@@ -127,7 +136,7 @@
     const head = el('div', 'fc-head');
     head.innerHTML = '<div class="fc-title"><b>🃏 ' + esc(deck.name) + '</b><span>' + cards.length + ' cards</span></div>';
     const modes = el('div', 'fc-modes');
-    const MODES = [['cards', '🃏 Flashcards'], ['learn', '🎯 Learn'], ['match', '🧩 Match'], ['test', '📝 Test']];
+    const MODES = [['cards', '🃏 Flashcards'], ['learn', '🎯 Learn'], ['match', '🧩 Match'], ['test', '📝 Test']].filter(m => !(GRAM && m[0] === 'match'));
     MODES.forEach(([id, label]) => {
       const b = el('button', 'fc-mode', label); b.type = 'button'; b.dataset.mode = id;
       b.addEventListener('click', () => show(id));
@@ -138,6 +147,7 @@
     root.append(head, body);
 
     function show(mode) {
+      if (GRAM && mode === 'match') mode = 'cards';
       st.mode = mode; save();
       if (current) current.pause();
       modes.querySelectorAll('.fc-mode').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
@@ -156,6 +166,7 @@
       const side = el('button', 'fc-tool', ''); side.type = 'button';
       const reset = el('button', 'fc-tool', '↺ Start again'); reset.type = 'button';
       bar.append(shuf, side, reset);
+      if (GRAM) side.style.display = 'none';
 
       const stage = el('div', 'fc-stage');
       const counts = el('div', 'fc-counts');
@@ -179,9 +190,15 @@
         const en = '<div class="fc-term">' + esc(c.w) + '</div><div class="fc-meta">' + esc(c.p) + ' · ' + lvl(c.l) + '</div>';
         const ru = person ? personSide(c) :
           '<div class="fc-tr">' + esc(c.t) + '</div><div class="fc-ex">“' + highlight(c) + '”</div>' + (c.n ? '<div class="fc-note">💡 ' + esc(c.n) + '</div>' : '');
+        if (GRAM) {
+          card.classList.add('fc-gram');
+          card.innerHTML = '<div class="fc-inner"><div class="fc-face fc-front"><div class="fc-term">' + gCue(c) + '</div><div class="fc-meta">What comes after it?</div><div class="fc-hint">tap to flip</div></div>' +
+            '<div class="fc-face fc-back"><div class="fc-term">' + esc(c.cue) + ' <span class="fc-g-ans">' + esc(c.after) + '</span></div><div class="fc-meta">' + esc(c.p) + '</div>' +
+            '<div class="fc-ex">“' + highlight(c) + '”</div>' + (c.n ? '<div class="fc-note">💡 ' + esc(c.n) + '</div>' : '') + '</div></div>';
+        } else
         card.innerHTML = '<div class="fc-inner"><div class="fc-face fc-front">' + (ruFirst() ? ru : en) + '<div class="fc-hint">tap to flip</div></div>' +
                          '<div class="fc-face fc-back">' + (ruFirst() ? en : ru) + '</div></div>';
-        card.querySelectorAll('.fc-face').forEach(f => { if (f.querySelector('.fc-term')) f.appendChild(sayBtn(c.w, 'fc-say-corner')); });
+        card.querySelectorAll(GRAM ? '.fc-back' : '.fc-face').forEach(f => { if (f.querySelector('.fc-term')) f.appendChild(sayBtn(GRAM ? c.e : c.w, 'fc-say-corner')); });
         card.addEventListener('click', () => card.classList.toggle('flipped'));
         const btns = el('div', 'fc-judge');
         const no = el('button', 'fc-no', '✗ Still learning'); no.type = 'button';
@@ -258,13 +275,15 @@
         if (!batch.length) batch = shuffle(open).slice(0, 7);   // 7 cards at a time
         const c = batch[Math.floor(Math.random() * batch.length)];
         if (PERSON) { stg(c) === 0 ? pChoose(c) : (Math.random() < .5 && detailQ(c) ? pDetail(c) : pWrite(c)); return; }
+        if (GRAM) { stg(c) === 0 ? gChoose(c) : gFill(c); return; }
         stg(c) === 0 ? choose(c) : write(c);
       }
       function mark(c, ok) { st.stage[c.w] = ok ? Math.min(2, stg(c) + 1) : 0; save(); }
       function feedback(ok, c, typed, onRight, why) {
         const f = el('div', 'fc-feedback ' + (ok ? 'ok' : 'bad'));
         f._why = why || '';
-        f.innerHTML = ok ? '✓ Correct!' : '✗ The answer: <b>' + esc(c.w) + '</b>' + (PERSON ? (f._why ? ' · ' + f._why : '') : ' = ' + esc(c.t)) + (typed ? '<br><small>You wrote: ' + esc(typed) + '</small>' : '');
+        f.innerHTML = GRAM ? (ok ? '✓ Correct! ' : '✗ ') + gKey(c) + (typed ? '<br><small>You wrote: ' + esc(typed) + '</small>' : '') :
+          ok ? '✓ Correct!' : '✗ The answer: <b>' + esc(c.w) + '</b>' + (PERSON ? (f._why ? ' · ' + f._why : '') : ' = ' + esc(c.t)) + (typed ? '<br><small>You wrote: ' + esc(typed) + '</small>' : '');
         const row = el('div', 'fc-fb-btns');
         if (!ok && onRight) {
           const right = el('button', 'btn btn-ghost', 'I was right'); right.type = 'button';
@@ -278,6 +297,48 @@
         stage.appendChild(f);
         if (ok) setTimeout(() => { if (f.isConnected) next(); }, 900);
         else go.focus();
+      }
+      // grammar, step 1: "avoid + ?" → doing / to do / do
+      function gChoose(c) {
+        const box = el('div', 'fc-q');
+        box.innerHTML = '<div class="fc-q-label">What comes after it?</div><div class="fc-q-term">' + gCue(c) + '</div>';
+        const opts = shuffle(gEnds(c));
+        const grid = el('div', 'fc-opts');
+        opts.forEach(o => {
+          const b = el('button', 'fc-opt', esc(c.cue) + ' <b>' + esc(o) + '</b>'); b.type = 'button';
+          b.addEventListener('click', () => {
+            grid.querySelectorAll('button').forEach(x => x.disabled = true);
+            const ok = o === c.after;
+            b.classList.add(ok ? 'ok' : 'bad');
+            if (!ok) [...grid.children][opts.indexOf(c.after)].classList.add('ok');
+            mark(c, ok); feedback(ok, c);
+          });
+          grid.appendChild(b);
+        });
+        box.appendChild(grid);
+        stage.appendChild(box);
+      }
+      // grammar, step 2: the verb in the right form in a sentence
+      function gFill(c) {
+        const box = el('div', 'fc-q');
+        box.innerHTML = '<div class="fc-q-label">Put the verb in the right form</div><div class="fc-g-sent">' + gSentence(c) + '</div>';
+        const form = el('form', 'fc-write');
+        form.innerHTML = '<input type="text" autocomplete="off" spellcheck="false" placeholder="doing? to do? do?"><button class="btn btn-primary" type="submit">Answer</button>';
+        const inp = form.querySelector('input');
+        const skip = el('button', 'fc-skip', 'Don’t know'); skip.type = 'button';
+        form.appendChild(skip);
+        const answer = typed => {
+          inp.disabled = true; form.querySelectorAll('button').forEach(x => x.disabled = true);
+          const ok = gFillOK(c, typed);
+          mark(c, ok);
+          feedback(ok, c, ok ? '' : typed, () => { st.stage[c.w] = 2; save(); });
+          if (ok) say(c.e);
+        };
+        form.addEventListener('submit', e => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); });
+        skip.addEventListener('click', () => answer(''));
+        box.appendChild(form);
+        stage.appendChild(box);
+        setTimeout(() => inp.focus(), 50);
       }
       function choose(c) {
         const box = el('div', 'fc-q');
@@ -451,13 +512,21 @@
       const n = Math.min(12, cards.length);
       const pick = shuffle(cards).slice(0, n);
       // 5 × choose the Russian, 3 × choose the English, the rest × write the English
-      const qs = pick.map((c, k) => ({ c, type: PERSON ? (k < 5 ? 'p-who' : k < 9 && detailQ(c) ? 'p-detail' : 'p-write') : (k < 5 ? 'mc-ru' : k < 8 ? 'mc-en' : 'write') }));
+      const qs = pick.map((c, k) => ({ c, type: GRAM ? (k < 6 ? 'g-mc' : 'g-fill') : PERSON ? (k < 5 ? 'p-who' : k < 9 && detailQ(c) ? 'p-detail' : 'p-write') : (k < 5 ? 'mc-ru' : k < 8 ? 'mc-en' : 'write') }));
       const form = el('form', 'fc-test');
       qs.forEach((q, k) => {
         const box = el('div', 'fc-tq');
         box.innerHTML = '<div class="fc-tq-n">' + (k + 1) + '</div>';
         const main = el('div', 'fc-tq-main');
-        if (q.type === 'p-write') {
+        if (q.type === 'g-mc') {
+          main.innerHTML = '<div class="fc-tq-ask">What comes after <b>' + esc(q.c.cue) + '</b>?</div>';
+          q.opts = shuffle(gEnds(q.c));
+          const og = el('div', 'fc-tq-opts');
+          q.opts.forEach((t, oi) => og.appendChild(el('label', 'fc-tq-opt', '<input type="radio" name="q' + k + '" value="' + oi + '"> <span>' + esc(q.c.cue) + ' <b>' + esc(t) + '</b></span>')));
+          main.appendChild(og);
+        } else if (q.type === 'g-fill') {
+          main.innerHTML = '<div class="fc-tq-ask">' + gSentence(q.c) + '</div><input type="text" autocomplete="off" spellcheck="false">';
+        } else if (q.type === 'p-write') {
           q.clue = clue(q.c);
           main.innerHTML = '<div class="fc-tq-ask">Who is it? Write the name.</div><div class="fc-q-clue sm">' + q.clue.html + '</div><input type="text" autocomplete="off" spellcheck="false">';
         } else if (q.type === 'p-who' || q.type === 'p-detail') {
@@ -500,10 +569,10 @@
         let score = 0;
         qs.forEach((q, k) => {
           let ok, given;
-          const target = q.type === 'p-detail' ? q.right : q.c;
-          if (q.type === 'write' || q.type === 'p-write') {
+          const target = q.type === 'p-detail' ? q.right : q.type === 'g-mc' ? q.c.after : q.c;
+          if (q.type === 'write' || q.type === 'p-write' || q.type === 'g-fill') {
             const inp = q.box.querySelector('input'); given = inp.value;
-            ok = q.type === 'p-write' ? nameOK(q.c, given) : norm(given) === norm(q.c.w); inp.disabled = true;
+            ok = q.type === 'g-fill' ? gFillOK(q.c, given) : q.type === 'p-write' ? nameOK(q.c, given) : norm(given) === norm(q.c.w); inp.disabled = true;
           } else {
             const r = q.box.querySelector('input:checked');
             ok = r && q.opts[+r.value] === target;
@@ -515,7 +584,7 @@
           }
           if (ok) score++;
           q.box.classList.add(ok ? 'ok' : 'bad');
-          if (!ok) q.box.querySelector('.fc-tq-main').insertAdjacentHTML('beforeend', '<div class="fc-tq-key">✓ ' + (PERSON ? (q.type === 'p-detail' ? esc(q.right) : esc(q.c.w) + ' · ' + esc(q.c.p)) : esc(q.c.w) + ' = ' + esc(q.c.t)) + '</div>');
+          if (!ok) q.box.querySelector('.fc-tq-main').insertAdjacentHTML('beforeend', '<div class="fc-tq-key">✓ ' + (GRAM ? gKey(q.c) : PERSON ? (q.type === 'p-detail' ? esc(q.right) : esc(q.c.w) + ' · ' + esc(q.c.p)) : esc(q.c.w) + ' = ' + esc(q.c.t)) + '</div>');
           if (!ok) st.known[q.c.w] = false;   // goes back into "still learning"
         });
         save();
@@ -540,7 +609,10 @@
     const deck = (window.DECKS || []).find(d => d.id === root.dataset.deck);
     if (!deck) { root.textContent = 'Deck not found: ' + root.dataset.deck; return; }
     const isPV = c => /phr/.test(c.p);
-    const groups = [
+    const CLS = ['b2', 'c1', 'b1', 'pv'];
+    const groups = deck.kind === 'grammar'
+      ? [...new Set(deck.cards.map(c => c.p))].map((p, i) => [p, CLS[i % 4], deck.cards.filter(c => c.p === p)])
+      : [
       ['B2 words', 'b2', deck.cards.filter(c => !isPV(c) && c.l === 'B2')],
       ['C1 words', 'c1', deck.cards.filter(c => !isPV(c) && c.l === 'C1')],
       ['Other words', 'b1', deck.cards.filter(c => !isPV(c) && !/^(B2|C1)$/.test(c.l))],
@@ -548,11 +620,13 @@
     ].filter(g => g[2].length);
     root.innerHTML = '';
     const top = el('div', 'fc-list-top');
-    top.innerHTML = '<span class="fc-list-count">' + deck.cards.length + ' words · ' + groups.map(g => g[2].length + ' ' + g[0].replace(' words', '')).join(' · ') + '</span>';
-    const hide = el('button', 'fc-tool', '🙈 Hide Russian'); hide.type = 'button';
+    top.innerHTML = '<span class="fc-list-count">' + deck.cards.length + (deck.kind === 'grammar' ? ' patterns · ' : ' words · ') + groups.map(g => g[2].length + ' ' + g[0].replace(' words', '')).join(' · ') + '</span>';
+    const G = deck.kind === 'grammar', what = G ? 'endings' : 'Russian';   // grammar: hide what follows each verb
+    if (G) root.classList.add('fc-gram-list');
+    const hide = el('button', 'fc-tool', '🙈 Hide ' + what); hide.type = 'button';
     hide.addEventListener('click', () => {
       const on = root.classList.toggle('fc-list-test');
-      hide.textContent = on ? '👀 Show Russian' : '🙈 Hide Russian';
+      hide.textContent = on ? '👀 Show ' + what : '🙈 Hide ' + what;
     });
     top.appendChild(hide);
     root.appendChild(top);
@@ -562,12 +636,13 @@
       cards.forEach(c => {
         const item = el('div', 'fc-word fc-w-' + cls);
         item.innerHTML =
-          '<div class="fc-word-top"><span class="fc-word-term">' + esc(c.w) + '</span><span class="fc-word-pos">' + esc(c.p) + '</span></div>' +
-          '<div class="fc-word-tr" title="Tap to show">' + esc(c.t) + '</div>' +
-          '<div class="fc-word-ex">' + highlight(c) + '</div>' +
+          (G ? '<div class="fc-word-top"><span class="fc-word-term">' + esc(c.cue) + ' <span class="fc-word-tr fc-g-ans" title="Tap to show">' + esc(c.after) + '</span></span></div>'
+             : '<div class="fc-word-top"><span class="fc-word-term">' + esc(c.w) + '</span><span class="fc-word-pos">' + esc(c.p) + '</span></div>' +
+          '<div class="fc-word-tr" title="Tap to show">' + esc(c.t) + '</div>') +
+          '<div class="fc-word-ex">' + (G ? esc(c.e).replace(esc(c.f), '<b class="fc-word-tr">' + esc(c.f) + '</b>') : highlight(c)) + '</div>' +
           (c.n ? '<div class="fc-word-note">💡 ' + esc(c.n) + '</div>' : '');
-        item.querySelector('.fc-word-top').appendChild(sayBtn(c.w));
-        item.querySelector('.fc-word-tr').addEventListener('click', e => e.currentTarget.classList.toggle('peek'));
+        item.querySelector('.fc-word-top').appendChild(sayBtn(G ? c.e : c.w));
+        item.querySelectorAll('.fc-word-tr').forEach(t => t.addEventListener('click', e => { item.classList.toggle('peeked'); item.querySelectorAll('.fc-word-tr').forEach(x => x.classList.toggle('peek')); }));
         grid.appendChild(item);
       });
       root.append(h, grid);
