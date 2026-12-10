@@ -77,26 +77,71 @@
     return contains ? list.some(a => a && v.includes(a)) : list.includes(v);
   }
 
+  // the answer field behind what she sees: a button, a filled-in slot, a sorted phrase, a radio card
+  function fieldOf(el) {
+    if (!el || !el.closest) return el;
+    const box = el.closest('.chips, .slot, .sort-item, .ord, .opts');
+    if (!box) return el;
+    if (box.matches('.chips')) return [...document.querySelectorAll('select')].find(s => s._chips === box) || el;
+    if (box.matches('.opts')) return box;
+    return box.querySelector(box.matches('.ord') ? '.ord-val' : 'select') || el;
+  }
+  // whole pages of the lesson: never a place for a note about one answer
+  const PAGE_BOX = '.tab-content, .lesson-part, .container, body';
+  const FIELDS = 'input:not([type=hidden]):not([type=checkbox]), textarea, select, .opts';
+  const fieldsIn = task => [...task.querySelectorAll(FIELDS)].filter(f => !f.closest('.fc-app, .fc-list, .watch-tools'));
+
   // which saved answer an element belongs to (the same name the page saves it under)
   function anchorOf(el) {
+    el = fieldOf(el);
     const radio = el.matches('input[type=radio]') ? el : el.querySelector && el.querySelector('input[type=radio]');
     const group = el.closest('.mc-options, .choice-group, .word-choice, .match-grid, [id^="ex-match"]');
     if (group && group.classList.contains('mc-options') && radio) return 'mc-' + radio.name;
     if (group && group.id) return group.id;
     if (el.id) return el.id;
     if (el.dataset && el.dataset.key) return el.dataset.key;
+    if (el.dataset && el.dataset.k) return el.dataset.k;       // free writing, plans, tables (saved under data-k)
+    taskKeys();                                                // no name of its own: "<task>~<place in the task>"
+    const task = el.closest('[data-task]'), i = task ? fieldsIn(task).indexOf(el) : -1;
+    if (i >= 0) return task.dataset.task + '~' + i;
     const withId = el.closest('[id]');
-    return withId ? withId.id : null;
+    return withId && !withId.matches(PAGE_BOX) ? withId.id : task ? task.dataset.task : null;
   }
   function findAnchor(a) {
     if (!a) return null;
-    let el = document.getElementById(a) || document.querySelector('[data-key="' + cssId(a) + '"]');
+    let el = document.getElementById(a) || document.querySelector('[data-key="' + cssId(a) + '"]') || document.querySelector('[data-k="' + cssId(a) + '"]');
+    if (!el) {
+      taskKeys();
+      const m = /^(.+)~(\d+)$/.exec(a), task = taskEl(m ? m[1] : a);
+      el = task && m ? fieldsIn(task)[+m[2]] || task : task;
+    }
     if (!el && a.startsWith('mc-')) { const r = document.querySelector('input[name="' + cssId(a.slice(3)) + '"]'); el = r && r.closest('.mc-options'); }
     if (!el && /^match[-_]/.test(a)) el = document.getElementById(a.slice(6)) || document.querySelector('[data-match-id="' + cssId(a.slice(6)) + '"]');
     return el;
   }
   // the element a mark / comment / highlight is drawn on
-  const visual = el => (el && el.matches('input[type=radio]') ? el.closest('.mc-options') : el);
+  function visual(el) {
+    if (!el) return el;
+    if (el.matches('input[type=radio]')) return el.closest('.mc-options, .opts, .choice-group') || el;
+    if (el.matches('.ord-val')) return el.closest('.ord') || el;
+    return el._slot || el._item || (el._chips && el._chips.isConnected ? el._chips : el);
+  }
+  // where a comment goes, so that it stands right by the answer and can be seen: { after | into, about }
+  function notePlace(el, v) {
+    const row = el.closest('.card-quiz .row'), fact = el.closest('.wu-fact, .wr-card');
+    if (row) {                                                 // one card at a time: the other cards are hidden
+      const q = row.closest('.card-quiz'), all = [...q.querySelectorAll('.ans')];
+      return { after: q.querySelector('.cq-stage') || q, about: 'Sentence ' + (all.map(a => a.dataset.key).sort((x, y) => x.length - y.length || (x < y ? -1 : 1)).indexOf(el.dataset.key) + 1) };
+    }
+    if (fact) { const d = fact.closest('[id]'); return { after: d.querySelector('.wu-stage, .wr-stage') || d, about: '' }; }
+    const p = el.closest('.passage-box p');
+    if (p) {                                                   // a gap in a text: under its paragraph, with the gap's number
+      const n = v.previousElementSibling;
+      return { after: p, about: n && n.matches('.gn, .gl') ? 'Gap ' + n.textContent.trim() : el.value ? '“' + el.value + '”' : '' };
+    }
+    if (v.matches('.slot, .chips') && v.closest('.row')) return { after: v.closest('.row'), about: '' };
+    return { after: v, about: '' };
+  }
 
   // progress: how many questions with a right answer the page has, how many are answered and right
   function stats() {
@@ -113,7 +158,8 @@
 
   // teacher marks and comments, drawn next to the answers (student page and teacher view)
   const NOTE_CSS =
-    '.sync-note{display:block;margin:6px 0 4px;padding:8px 12px;border-radius:12px;background:#FFF6DB;border:1px solid #F2D58A;color:#4A3B12;font:600 14px/1.4 system-ui,sans-serif;max-width:560px;text-align:left}' +
+    '.sync-note{display:block;margin:6px 0 4px;padding:8px 12px;border-radius:12px;background:#FFF6DB;border:1px solid #F2D58A;color:#4A3B12;font:600 14px/1.4 system-ui,sans-serif;max-width:560px;text-align:left;flex-basis:100%;font-style:normal;text-decoration:none}' +
+    'html.watching .sync-note{cursor:pointer}html.watching .sync-note:hover{border-color:#8A6510}' +
     '.sync-note b{color:#8A6510}' +
     '.sync-right{outline:3px solid #2E9E6B!important;outline-offset:2px;border-radius:8px}' +
     '.sync-wrong{outline:3px solid #D9534F!important;outline-offset:2px;border-radius:8px}' +
@@ -123,20 +169,28 @@
   function drawNotes(notes) {
     document.querySelectorAll('.sync-note, .sync-badge').forEach(n => n.remove());
     document.querySelectorAll('.sync-right, .sync-wrong').forEach(n => n.classList.remove('sync-right', 'sync-wrong'));
-    Object.values(notes || {}).forEach(n => {
-      const el = visual(findAnchor(n.anchor));
+    Object.values(notes || {}).sort((a, b) => (b.at || 0) - (a.at || 0)).forEach(n => {   // newest first: each goes right after the answer, so they end up oldest → newest
+      const field = findAnchor(n.anchor), el = visual(field);
       if (!el) return;
-      let after = el;
-      if (n.mark === 'right' || n.mark === 'wrong') {
+      const sign = n.mark === 'right' ? '✓' : n.mark === 'wrong' ? '✗' : '';
+      const note = about => {
+        const c = document.createElement('span');
+        c.className = 'sync-note'; c.dataset.anchor = n.anchor;
+        c.innerHTML = '<b>💬 Teacher' + (about ? ' · ' + esc(about) : '') + ':</b> ' + esc(n.comment || sign);
+        return c;
+      };
+      if (el.matches(PAGE_BOX)) { el.prepend(note('')); return; }   // an old note saved for the whole tab: inside that tab only
+      let last = el;
+      while (last.nextElementSibling && last.nextElementSibling.matches('.key')) last = last.nextElementSibling;   // after the right answer, if it is shown
+      if (sign) {
         el.classList.add(n.mark === 'right' ? 'sync-right' : 'sync-wrong');
         const b = document.createElement('span');
-        b.className = 'sync-badge ' + (n.mark === 'right' ? 'r' : 'w'); b.textContent = n.mark === 'right' ? '✓' : '✗';
-        el.insertAdjacentElement('afterend', b); after = b;
+        b.className = 'sync-badge ' + (n.mark === 'right' ? 'r' : 'w'); b.textContent = sign;
+        last.insertAdjacentElement('afterend', b); last = b;
       }
       if (n.comment) {
-        const c = document.createElement('span');
-        c.className = 'sync-note'; c.innerHTML = '<b>💬 Teacher:</b> ' + esc(n.comment);
-        after.insertAdjacentElement('afterend', c);
+        const at = notePlace(field, el);
+        (at.after === el ? last : at.after).insertAdjacentElement('afterend', note(at.about));
       }
     });
   }
@@ -531,13 +585,14 @@
       });
     }
 
-    const ANSWERABLE = 'input:not([type=hidden]):not([type=checkbox]), textarea, select, .mc-options, .choice-group, .word-choice, .match-grid, [id^="ex-match"]';
+    const ANSWERABLE = 'input:not([type=hidden]):not([type=checkbox]), textarea, select, .mc-options, .choice-group, .word-choice, .match-grid, [id^="ex-match"], .chips, .slot, .sort-item, .ord, .opts';
     const TASKS = '.card, .exercise, .quiz, .section';
     function keysIn(box) {             // every name the page may have saved this task's answers under
       const keys = new Set();
       box.querySelectorAll('[id]').forEach(e => { keys.add(e.id); keys.add('match-' + e.id); });
       if (box.id) { keys.add(box.id); keys.add('match-' + box.id); }
       box.querySelectorAll('[data-key]').forEach(e => keys.add(e.dataset.key));
+      box.querySelectorAll('[data-k]').forEach(e => keys.add(e.dataset.k));
       box.querySelectorAll('input[type=radio][name]').forEach(e => keys.add('mc-' + e.name));
       box.querySelectorAll('[data-match-id]').forEach(e => keys.add('match_' + e.dataset.matchId));
       return [...keys];
@@ -579,7 +634,7 @@
         radios.forEach(r => { r.checked = r.value === val; const l = r.closest('.mc-option'); if (l) { l.classList.toggle('selected', r.value === val); l.classList.remove('correct', 'wrong'); } });
         return true;
       }
-      const dk = document.querySelector('[data-key="' + cssId(k) + '"]');
+      const dk = document.querySelector('[data-key="' + cssId(k) + '"]') || document.querySelector('[data-k="' + cssId(k) + '"]');
       if (dk && dk.matches('input, textarea, select')) { dk.value = val; fire(dk); return true; }
       return false;
     }
@@ -639,7 +694,7 @@
         if (e.target === pen) return;
         const el = e.target.closest && e.target.closest(ANSWERABLE);
         if (!el || el.closest('.watch-tools')) return;
-        target = visual(el);
+        target = visual(fieldOf(el));
         const r = target.getBoundingClientRect();
         pen.style.left = (r.right + scrollX - 4) + 'px'; pen.style.top = (r.top + scrollY - 14) + 'px'; pen.style.display = 'block';
       });
@@ -647,8 +702,13 @@
         const t = teacher(); if (!t || !target) return;
         const anchor = anchorOf(target);
         if (!anchor) return;
-        const label = (target.value || target.textContent || '').trim().slice(0, 140);
+        const f = fieldOf(target), radio = target.matches('.opts') && target.querySelector('input:checked');
+        const label = (radio ? radio.closest('label').textContent : 'value' in f ? f.value : target.textContent || '').trim().slice(0, 140);
         t.annotate(anchor, label);
+      });
+      document.addEventListener('click', e => {           // click a comment to change or delete it
+        const n = e.target.closest && e.target.closest('.sync-note'), t = n && teacher();
+        if (t) t.annotate(n.dataset.anchor, '');
       });
 
       // Open / Hide switch on every extra block (not on its tab button or chip: those follow the block)
