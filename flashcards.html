@@ -18,6 +18,8 @@
     .deck-folder .lf-arrow { color: var(--accent-dk); transition: transform .2s; }
     .deck-folder[open] .lf-arrow { transform: rotate(90deg); }
     .deck-folder .fc-decks { margin-top: 14px; }
+    .fc-deck-card.mix { border-color: #E9B949; background: #FFF8E6; }
+    .mix-empty { margin-top: 8px; background: #FFF8E6; border: 1px solid #E9B949; border-radius: 10px; padding: 8px 12px; }
   </style>
 <script src="sync.js"></script>
 </head>
@@ -52,7 +54,23 @@
 <script>
   // ?deck=v8 opens that deck; otherwise the first one
   const want = new URLSearchParams(location.search).get('deck');
-  const current = (DECKS.find(d => d.id === want) || DECKS.find(d => d.course === 'lyceum') || DECKS[0]).id;
+  // ⭐ My still-learning words: every card marked ✗ (or half-learnt in Learn) in any Лицей topic deck, in one deck.
+  // flashcards.js copies her marks back to each card's own deck. The grammar decks keep their own format and stay out.
+  (function () {
+    const seen = new Set(), cards = [];
+    DECKS.filter(d => d.course === 'lyceum' && d.kind !== 'grammar').forEach(d => {
+      let st = {}; try { st = JSON.parse(localStorage.getItem('fc-' + d.id)) || {}; } catch (e) {}
+      d.cards.forEach(c => {
+        const k = (st.known || {})[c.w], s = (st.stage || {})[c.w];
+        if (seen.has(c.w) || k === true || s === 2) return;
+        if (k === false || s === 1) { seen.add(c.w); cards.push(Object.assign({}, c, { src: d.id })); }
+      });
+    });
+    if (cards.length) DECKS.unshift({ id: 'mix', name: '⭐ My still-learning words', course: 'lyceum', lesson: 'your ✗ cards from all decks', cards, mix: true });
+    else if (want === 'mix') document.querySelector('.lesson-meta p').insertAdjacentHTML('afterend',
+      '<p class="mix-empty">⭐ <b>My still-learning words</b> is empty: no deck has a ✗ card yet. Mark cards “✗ Still learning” in any deck and they gather here.</p>');
+  })();
+  const current = (DECKS.find(d => d.id === want) || DECKS.find(d => d.course === 'lyceum' && !d.mix) || DECKS[0]).id;
   const newList = document.getElementById('deckList'), oldList = document.getElementById('oldDeckList');
   if (DECKS.find(d => d.id === current).course !== 'lyceum') document.getElementById('oldDecks').open = true;
   DECKS.forEach(d => {
@@ -60,7 +78,7 @@
     let known = 0;
     try { const st = JSON.parse(localStorage.getItem('fc-' + d.id)) || {}; known = d.cards.filter(c => (st.stage || {})[c.w] === 2 || (st.known || {})[c.w]).length; } catch (e) {}
     const a = document.createElement('a');
-    a.className = 'fc-deck-card' + (d.id === current ? ' active' : '');
+    a.className = 'fc-deck-card' + (d.id === current ? ' active' : '') + (d.mix ? ' mix' : '');
     a.href = '?deck=' + d.id;
     a.innerHTML = '<b>' + d.name + '</b><small>' + d.cards.length + ' cards · ' + d.lesson + '</small>' +
                   '<div class="fc-deck-bar"><i style="width:' + (known / d.cards.length * 100) + '%"></i></div>';

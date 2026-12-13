@@ -69,8 +69,32 @@
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     st.known = st.known || {};    // word → true
     st.stage = st.stage || {};    // Learn: word → 0, 1 (chose right), 2 (typed right = mastered)
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
     const cards = deck.cards;
+    if (deck.mix) {   // the marks of the mixed deck always start from each card's own deck (they are the true record)
+      st.known = {}; st.stage = {};
+      const own = {};
+      cards.forEach(c => {
+        if (!own[c.src]) { try { own[c.src] = JSON.parse(localStorage.getItem('fc-' + c.src)) || {}; } catch (e) { own[c.src] = {}; } }
+        const k = (own[c.src].known || {})[c.w], s = (own[c.src].stage || {})[c.w];
+        if (k !== undefined) st.known[c.w] = k;
+        if (s !== undefined) st.stage[c.w] = s;
+      });
+    }
+    // the ⭐ mixed deck (deck.mix, built on flashcards.html from every ✗ card): a mark made here is copied to the card's own deck,
+    // so a word marked ✓ leaves the mix and its own deck shows it as known
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+      if (!deck.mix) return;
+      const src = {};
+      cards.forEach(c => {
+        if (!c.src || (st.known[c.w] === undefined && st.stage[c.w] === undefined)) return;
+        if (!src[c.src]) { try { src[c.src] = JSON.parse(localStorage.getItem('fc-' + c.src)) || {}; } catch (e) { src[c.src] = {}; } }
+        const s = src[c.src]; s.known = s.known || {}; s.stage = s.stage || {};
+        if (st.known[c.w] !== undefined) s.known[c.w] = st.known[c.w];
+        if (st.stage[c.w] !== undefined) s.stage[c.w] = st.stage[c.w];
+      });
+      Object.keys(src).forEach(id => { try { localStorage.setItem('fc-' + id, JSON.stringify(src[id])); } catch (e) {} });
+    };
     // the back of a culture-figure card (deck.imgBase + c.img = the portrait)
     const personSide = c =>
       '<div class="fc-pb">' + (c.img ? '<img class="fc-pimg" src="' + esc(here((deck.imgBase || '') + c.img)) + '" alt="" loading="lazy">' : '') +
