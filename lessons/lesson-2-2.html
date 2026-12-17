@@ -86,6 +86,8 @@
     .scard { background: #fff; border: 2px solid rgba(196,122,150,.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(44,32,16,.06); line-height: 1.65; }
     .scard h4 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; margin-bottom: 6px; }
     .scard ol { margin: 6px 0 0 20px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og { list-style: none; margin: 6px 0 0 4px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og li::before { content: "— "; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .fact { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 99px; font-size: .86rem; font-weight: 700; color: #fff; background: var(--primary); }
     .fact:nth-child(4n+2) { background: var(--blue); } .fact:nth-child(4n+3) { background: var(--rose); } .fact:nth-child(4n+4) { background: var(--green); }
@@ -532,7 +534,7 @@
     <p><b>Extras.</b> Karina: a used · b was · c been · d had · e puts · f had / got · g up · h be · i were · j had · k on · l for · m in. South Africa: was sitting · wasn’t working · heard · were talking · were killing · found · were trying · applied · got · did · were patrolling · came · turned · left. The Black Mambas were founded in 2013 (TB).</p>
 
     <h4>5 · Speaking</h4>
-    <p>ОГЭ Задание 3: three points, up to 2 minutes, 10–12 sentences. Point 2 (who helps you choose) is the topic of tonight’s essay, so note anything useful she says about her parents’ advice and give it back to her for the plan. Usual gaps: point 3 gets one sentence; <i>profession</i> for every kind of job (offer <i>career, job, career path</i>). <b>Extra, track 9:</b> they talk about how important the reasons are; then “which is the most important?”; they choose learning new skills.</p>
+    <p>ОГЭ Задание 3: four points, up to 2 minutes, 10–12 sentences. Point 2 (who helps you choose) is the topic of tonight’s essay, so note anything useful she says about her parents’ advice and give it back to her for the plan. Usual gaps: point 3 or 4 gets one sentence; <i>profession</i> for every kind of job (offer <i>career, job, career path</i>). <b>Extra, track 9:</b> they talk about how important the reasons are; then “which is the most important?”; they choose learning new skills.</p>
 
     <h4>6 · Задание 2: the key</h4>
     <p>1 decisions · 2 unrealistic · 3 qualifications · 4 unemployment · 5 professional · 6 satisfaction · 7 unhappy · 8 responsibility · 9 advice · 10 independent. Traps: 2, 4, 7, 10 need a prefix (the demo’s <i>misunderstand, underestimate</i> type); 1 must be plural; 9 <i>advice / advise</i>, which she will need in tonight’s essay; 10 ends in <i>-ent</i>. The text also gives her ideas for the essay without writing it for her.</p>
@@ -912,7 +914,7 @@
       <div class="to-label">👩‍🏫 Teacher only · what to say · speaking</div>
       <ul>
         <li>Three photos, one minute, one sentence each. It brings out the words for her plan: <i>well-paid, high-pressure, qualifications, job security</i>.</li>
-        <li>“Three points. For point 2, use the past perfect once if you can: <i>My mother had always wanted to…</i>” 1.5 min plan, 2 min talk.</li>
+        <li>“Four points. For point 2, use the past perfect once if you can: <i>My mother had always wanted to…</i>” 1.5 min plan, 2 min talk.</li>
         <li>This is also the brainstorm for tonight’s essay (parents’ advice). One comment only: notes, section 5.</li>
       </ul>
     </div>
@@ -924,16 +926,17 @@
         <span class="fact">⏱ 1.5 min to plan</span>
         <span class="fact">🎤 up to 2 min to speak</span>
         <span class="fact">💬 10–12 sentences</span>
-        <span class="fact">✅ all three points</span>
+        <span class="fact">✅ all four points</span>
       </div>
       <div class="scard">
         <h4>You are going to give a talk about choosing a career.</h4>
-        <p>You will have to start in 1.5 minutes and will speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
-        <ol>
-          <li>what job you would like to do and why,</li>
-          <li>who helps you to choose a career,</li>
-          <li>why English is important for your future job.</li>
-        </ol>
+        <p>You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
+        <ul class="og">
+          <li>what is important when people choose a career;</li>
+          <li>who helps teenagers to choose a career;</li>
+          <li>why English is important for many jobs;</li>
+          <li>what job you would like to do and why.</li>
+        </ul>
         <p style="margin-top:8px">You have to talk continuously.</p>
       </div>
       <div class="pics n3">
@@ -945,9 +948,10 @@
       <p class="instr">What matters when you choose a job? Use two of these as reasons:</p>
       <div class="word-box"><span>salary</span><span>job security</span><span>travel opportunities</span><span>working hours</span><span>chances for promotion</span><span>job satisfaction</span></div>
       <div class="timer" data-sec="90" data-label="Plan"></div>
-      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="the job · two reasons"></div>
+      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="e.g. salary · job satisfaction · two reasons"></div>
       <div class="plan-row"><b>Point 2</b><input data-k="sp-p2" placeholder="parents · teachers · what they say · do I agree?"></div>
       <div class="plan-row"><b>Point 3</b><input data-k="sp-p3" placeholder="e.g. colleagues abroad · articles · interviews"></div>
+      <div class="plan-row"><b>Point 4</b><input data-k="sp-p4" placeholder="the job · two reasons"></div>
       <div class="timer" data-sec="120" data-label="Speak"></div>
 
       <h3 style="margin-top:18px">Words and phrases that help</h3>
@@ -968,7 +972,7 @@
       <h3 style="margin-top:18px">Self-check</h3>
       <ul class="check-list" id="spCheck" style="margin-top:12px">
         <li><label><input type="checkbox"><span class="t">I started with an opening sentence.</span></label></li>
-        <li><label><input type="checkbox"><span class="t">I talked about all three points.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I talked about all four points.</span></label></li>
         <li><label><input type="checkbox"><span class="t">Each point had a reason or an example.</span></label></li>
         <li><label><input type="checkbox"><span class="t">I used at least three work words.</span></label></li>
         <li><label><input type="checkbox"><span class="t">I said about 10–12 sentences and finished with a closing sentence.</span></label></li>
@@ -1428,7 +1432,7 @@
     <div class="exercise" data-extra="x-rec">
       <div class="exercise-label">Speaking · record it <span class="extra-badge">Extra</span></div>
       <h3>“Choosing a career”, recorded</h3>
-      <p class="instr">Record your monologue (up to 2 minutes): an opening sentence, all three points with a reason or an example, a closing sentence, at least three work words. Send it to me as a voice message.</p>
+      <p class="instr">Record your monologue (up to 2 minutes): an opening sentence, all four points with a reason or an example, a closing sentence, at least three work words. Send it to me as a voice message.</p>
       <ul class="check-list" id="recCheck" style="margin-top:12px">
         <li><label><input type="checkbox"><span class="t">I recorded it and sent it.</span></label></li>
       </ul>

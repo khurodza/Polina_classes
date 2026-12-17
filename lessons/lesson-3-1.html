@@ -86,6 +86,8 @@
     .scard { background: #fff; border: 2px solid rgba(196,122,150,.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(44,32,16,.06); line-height: 1.65; }
     .scard h4 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; margin-bottom: 6px; }
     .scard ol { margin: 6px 0 0 20px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og { list-style: none; margin: 6px 0 0 4px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og li::before { content: "— "; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .fact { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 99px; font-size: .86rem; font-weight: 700; color: #fff; background: var(--primary); }
     .fact:nth-child(4n+2) { background: var(--blue); } .fact:nth-child(4n+3) { background: var(--rose); } .fact:nth-child(4n+4) { background: var(--green); }
@@ -552,7 +554,7 @@
     <p><b>Ex. 2:</b> 1 the underground · 2 the bionic boots. <b>Ex. 3</b> (TB): 1 superpowers · 2 San Francisco · 3 secret lab · 4 kangaroo, ostrich · 5 reduce the weight, fast · 6 carry (around) · 7 advantage · 8 hard / difficult. Pre-teach <i>ostrich, lane, spring, race</i>. Ex. 4 is a two-column brainstorm: she argues for and against before she says what she thinks, which is the essay habit. The narrator’s last line, “it’s a lot harder than it looks”, is a ready argument against.</p>
 
     <h4>5 · Speaking</h4>
-    <p>ОГЭ Задание 3: three points, up to 2 minutes, 10–12 sentences. Point 3 (Russia or abroad) is tonight’s essay, so note what she says and give it back for her plan. Ask for one linker per point (<i>Firstly, For example, On the other hand, To sum up</i>): today’s topic, said aloud. Usual errors: <i>journey / trip / travel</i> (“a travel” is wrong), <i>go to abroad</i> (no <i>to</i>), <i>in the countryside</i> (the article).</p>
+    <p>ОГЭ Задание 3: four points, up to 2 minutes, 10–12 sentences (a real ОГЭ card). Points 1 and 4 feed tonight’s essay (what we travel for, at home or abroad), so note what she says and give it back for her plan. Ask for one linker per point (<i>Firstly, For example, On the other hand, To sum up</i>): today’s topic, said aloud. Usual errors: <i>journey / trip / travel</i> (“a travel” is wrong), <i>go to abroad</i> (no <i>to</i>), <i>in the countryside</i> (the article).</p>
 
     <h4>6 · Задание 2: the keys</h4>
     <p><b>Sort:</b> dis- agree, comfort · il- legal, logical · im- mature, patient, possible · in- capable, experienced · ir- regular, responsible · un- believable, necessary, predictable. <b>Meanings:</b> co- together · mis- incorrectly · over- too much · under- not enough · re- again · pre- before.</p>
@@ -910,7 +912,7 @@
       <div class="to-label">👩‍🏫 Teacher only · what to say · speaking</div>
       <ul>
         <li>Two photos, one minute: it brings out words for point 3 and for tonight’s essay (<i>broaden your horizons, journey, destination, sightseeing</i>).</li>
-        <li>“Three points, and one linker for each point.” 1.5 min plan, 2 min talk. One comment only: notes, section 5.</li>
+        <li>“Four points, and one linker for each point.” 1.5 min plan, 2 min talk. One comment only: notes, section 5.</li>
       </ul>
     </div>
 
@@ -921,16 +923,17 @@
         <span class="fact">⏱ 1.5 min to plan</span>
         <span class="fact">🎤 up to 2 min to speak</span>
         <span class="fact">💬 10–12 sentences</span>
-        <span class="fact">✅ all three points</span>
+        <span class="fact">✅ all four points</span>
       </div>
       <div class="scard">
         <h4>You are going to give a talk about travelling.</h4>
-        <p>You will have to start in 1.5 minutes and will speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
-        <ol>
-          <li>what place you have visited and what you remember about it,</li>
-          <li>how you prefer to travel and why,</li>
-          <li>whether it is better to travel around Russia or abroad.</li>
-        </ol>
+        <p>You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
+        <ul class="og">
+          <li>what people travel for;</li>
+          <li>why people choose different means of transport;</li>
+          <li>why some people are afraid to fly;</li>
+          <li>what your attitude to travelling is.</li>
+        </ul>
         <p style="margin-top:8px">You have to talk continuously.</p>
       </div>
       <div class="pics n2">
@@ -939,9 +942,10 @@
       </div>
       <div class="look"><span>👀</span><div>Two trips: the frozen lake in Siberia, or a night train across Europe. <b>Which would you choose, and why?</b> How would you get to Baikal from Moscow? <i>(1 minute)</i></div></div>
       <div class="timer" data-sec="90" data-label="Plan"></div>
-      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="the place · when · what I remember"></div>
-      <div class="plan-row"><b>Point 2</b><input data-k="sp-p2" placeholder="train / plane / car · why"></div>
-      <div class="plan-row"><b>Point 3</b><input data-k="sp-p3" placeholder="Russia: … · abroad: … · I think…"></div>
+      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="rest · new places · culture · language"></div>
+      <div class="plan-row"><b>Point 2</b><input data-k="sp-p2" placeholder="train / plane / car · price · time · comfort"></div>
+      <div class="plan-row"><b>Point 3</b><input data-k="sp-p3" placeholder="accidents on the news · no control · turbulence"></div>
+      <div class="plan-row"><b>Point 4</b><input data-k="sp-p4" placeholder="I love it / I prefer… · a trip I remember"></div>
       <div class="timer" data-sec="120" data-label="Speak"></div>
 
       <h3 style="margin-top:18px">Words and phrases that help</h3>
@@ -952,6 +956,8 @@
         <li>What I remember most is…</li>
         <li>I prefer travelling by train <b>because</b> you can see the countryside.</li>
         <li><b>On the other hand</b>, flying saves a lot of time.</li>
+        <li>Some people are afraid of flying <b>because</b> they feel they have no control.</li>
+        <li>People travel to relax, to see new places and to learn about other cultures.</li>
         <li>Russia is huge, so there is a lot to see at home: …</li>
         <li>Travelling abroad broadens your horizons. <b>For example</b>, …</li>
         <li>You don’t need a visa, and the fares are lower.</li>
@@ -961,7 +967,7 @@
       <h3 style="margin-top:18px">Self-check</h3>
       <ul class="check-list" id="spCheck" style="margin-top:12px">
         <li><label><input type="checkbox"><span class="t">I started with an opening sentence.</span></label></li>
-        <li><label><input type="checkbox"><span class="t">I talked about all three points.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I talked about all four points.</span></label></li>
         <li><label><input type="checkbox"><span class="t">Each point had a reason or an example, joined with a linker.</span></label></li>
         <li><label><input type="checkbox"><span class="t">I used at least three travel words (<i>journey, destination, broaden your horizons…</i>).</span></label></li>
         <li><label><input type="checkbox"><span class="t">I said about 10–12 sentences and finished with a closing sentence.</span></label></li>
@@ -1344,7 +1350,7 @@
     <div class="exercise" data-extra="x-rec">
       <div class="exercise-label">Speaking · record it <span class="extra-badge">Extra</span></div>
       <h3>“Travelling”, recorded</h3>
-      <p class="instr">Record your monologue (up to 2 minutes): an opening sentence, all three points with a reason or an example, a linker for each point, a closing sentence. Send it to me as a voice message.</p>
+      <p class="instr">Record your monologue (up to 2 minutes): an opening sentence, all four points with a reason or an example, a linker for each point, a closing sentence. Send it to me as a voice message.</p>
       <ul class="check-list" id="recCheck" style="margin-top:12px">
         <li><label><input type="checkbox"><span class="t">I recorded it and sent it.</span></label></li>
       </ul>

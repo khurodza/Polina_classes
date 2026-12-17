@@ -85,6 +85,38 @@ window.DECKS = [
     ]
   },
   {
+    id: "gr2", name: "Grammar · Verb + to-infinitive", lesson: "Lesson 3.2 · verbs that look ahead + to (and the ones without to)", course: 'lyceum', kind: "grammar",
+    cards: [
+      { w: "plan to do", p: "verb + to", l: "B1", t: "планировать", e: "The city plans to build a new metro line by 2030.", n: "Never “plan building”.", cue: "plan", after: "to do", g: "The city plans ___ (build) a new metro line by 2030.", f: "to build" },
+      { w: "hope to do", p: "verb + to", l: "B1", t: "надеяться", e: "I hope to visit my grandparents’ village in July.", n: "hope to do · hope (that) + clause. Never “hope visiting”.", cue: "hope", after: "to do", g: "I hope ___ (visit) my grandparents’ village in July.", f: "to visit" },
+      { w: "intend to do", p: "verb + to", l: "B2", t: "намереваться", e: "My parents intend to move to the countryside when they retire.", cue: "intend", after: "to do", g: "My parents intend ___ (move) to the countryside when they retire.", f: "to move" },
+      { w: "agree to do", p: "verb + to", l: "B1", t: "согласиться (сделать)", e: "My brother agreed to drive me to the station.", n: "agree with sb = have the same opinion.", cue: "agree", after: "to do", g: "My brother agreed ___ (drive) me to the station.", f: "to drive" },
+      { w: "offer to do", p: "verb + to", l: "B2", t: "предложить (сделать самому)", e: "Our neighbour offered to look after the dog.", n: "offer to do = I will do it · suggest doing = let’s do it.", cue: "offer", after: "to do", g: "Our neighbour offered ___ (look) after the dog.", f: "to look" },
+      { w: "learn to do", p: "verb + to", l: "B1", t: "научиться", e: "Children in the countryside learn to swim in the river.", cue: "learn", after: "to do", g: "Children in the countryside learn ___ (swim) in the river.", f: "to swim" },
+      { w: "arrange to do", p: "verb + to", l: "B2", t: "договориться", e: "We arranged to meet outside the metro station.", cue: "arrange", after: "to do", g: "We arranged ___ (meet) outside the metro station.", f: "to meet" },
+      { w: "aim to do", p: "verb + to", l: "B2", t: "стремиться, ставить целью", e: "The new law aims to reduce traffic in the city centre.", cue: "aim", after: "to do", g: "The new law aims ___ (reduce) traffic in the city centre.", f: "to reduce" },
+      { w: "fail to do", p: "verb + to", l: "B2", t: "не суметь, не сделать", e: "Many students fail to plan their essays.", cue: "fail", after: "to do", g: "Many students fail ___ (plan) their essays.", f: "to plan" },
+      { w: "tend to do", p: "verb + to", l: "B2", t: "как правило, обычно", e: "People in big cities tend to walk faster.", n: "Hedging: it sounds careful (card T6).", cue: "tend", after: "to do", g: "People in big cities tend ___ (walk) faster.", f: "to walk" },
+      { w: "pretend to do", p: "verb + to", l: "B2", t: "притворяться", e: "He pretended to be asleep when his mum came in.", cue: "pretend", after: "to do", g: "He pretended ___ (be) asleep when his mum came in.", f: "to be" },
+      { w: "need to do", p: "verb + to", l: "B1", t: "нужно", e: "Teenagers need to learn how to manage money.", n: "But the modal: you needn’t do.", cue: "need", after: "to do", g: "Teenagers need ___ (learn) how to manage money.", f: "to learn" },
+      { w: "would love to do", p: "verb + to", l: "B1", t: "очень хотел бы", e: "I would love to live by the sea one day.", n: "would love / would like / would prefer + to", cue: "would love", after: "to do", g: "I would love ___ (live) by the sea one day.", f: "to live" },
+      { w: "would prefer to do", p: "verb + to", l: "B2", t: "предпочёл бы (сейчас)", e: "I would prefer to stay at home tonight.", n: "For one occasion. In general: prefer doing (Lesson 1.3).", cue: "would prefer", after: "to do", g: "I would prefer ___ (stay) at home tonight.", f: "to stay" },
+      { w: "ask sb to do", p: "verb + sb + to", l: "B1", t: "просить кого-л.", e: "My mum asked me to buy some bread.", cue: "ask sb", after: "to do", g: "My mum asked me ___ (buy) some bread.", f: "to buy" },
+      { w: "tell sb to do", p: "verb + sb + to", l: "B1", t: "велеть, сказать кому-л.", e: "The teacher told us to switch off our phones.", n: "tell sb not to do", cue: "tell sb", after: "to do", g: "The teacher told us ___ (switch) off our phones.", f: "to switch" },
+      { w: "advise sb to do", p: "verb + sb + to", l: "B2", t: "советовать кому-л.", e: "The doctor advised him to walk more.", cue: "advise sb", after: "to do", g: "The doctor advised him ___ (walk) more.", f: "to walk" },
+      { w: "expect sb to do", p: "verb + sb + to", l: "B2", t: "ожидать от кого-л.", e: "Parents expect their children to do well at school.", cue: "expect sb", after: "to do", g: "Parents expect their children ___ (do) well at school.", f: "to do" },
+      { w: "persuade sb to do", p: "verb + sb + to", l: "B2", t: "убедить кого-л.", e: "I persuaded my parents to let me go on the trip.", cue: "persuade sb", after: "to do", g: "I persuaded my parents ___ (let) me go on the trip.", f: "to let" },
+      { w: "remind sb to do", p: "verb + sb + to", l: "B2", t: "напомнить кому-л.", e: "Remind me to call my grandmother tonight.", cue: "remind sb", after: "to do", g: "Remind me ___ (call) my grandmother tonight.", f: "to call" },
+      { w: "force sb to do", p: "verb + sb + to", l: "B2", t: "вынуждать кого-л.", e: "High prices force young people to leave big cities.", n: "But: make sb do (no to).", cue: "force sb", after: "to do", g: "High prices force young people ___ (leave) big cities.", f: "to leave" },
+      { w: "teach sb to do", p: "verb + sb + to", l: "B1", t: "учить кого-л.", e: "My grandfather taught me to fish in the lake.", cue: "teach sb", after: "to do", g: "My grandfather taught me ___ (fish) in the lake.", f: "to fish" },
+      { w: "be likely to do", p: "other patterns", l: "B2", t: "вероятно (будет)", e: "More people are likely to work from home in the future.", n: "A careful prediction.", cue: "be likely", after: "to do", g: "More people are likely ___ (work) from home in the future.", f: "to work" },
+      { w: "be going to do", p: "other patterns", l: "B1", t: "собираться", e: "Next year I am going to apply to the Лицей.", n: "Plans and predictions from evidence (Lesson 3.2).", cue: "be going", after: "to do", g: "Next year I am going ___ (apply) to the Лицей.", f: "to apply" },
+      { w: "modal + do", p: "verb + sb + do (no to)", l: "B1", t: "can / must / should + глагол", e: "Teenagers should spend more time outdoors.", n: "can, could, must, should, might, will, would + verb, never + to. But: have to, ought to.", cue: "should", after: "do", g: "Teenagers should ___ (spend) more time outdoors.", f: "spend" },
+      { w: "had better do", p: "verb + sb + do (no to)", l: "B2", t: "лучше бы (совет)", e: "You had better take an umbrella.", n: "had better + verb, no to.", cue: "had better", after: "do", g: "You had better ___ (take) an umbrella.", f: "take" },
+      { w: "why not do", p: "verb + sb + do (no to)", l: "B2", t: "почему бы не", e: "Why not take the train instead?", cue: "why not", after: "do", g: "Why not ___ (take) the train instead?", f: "take" }
+    ]
+  },
+  {
     id: "g1", name: "1 · School & education", lesson: "Lessons 1.1–1.3 · Gateway Unit 1", course: 'lyceum',
     cards: [
       { w: "continuous assessment", p: "n", l: "C1", t: "текущая (постоянная) оценка успеваемости", e: "Most of our mark depends on continuous assessment, not on one final exam." },

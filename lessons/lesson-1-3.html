@@ -86,6 +86,8 @@
     .scard { background: #fff; border: 2px solid rgba(196,122,150,.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(44,32,16,.06); line-height: 1.65; }
     .scard h4 { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; margin-bottom: 6px; }
     .scard ol { margin: 6px 0 0 20px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og { list-style: none; margin: 6px 0 0 4px; line-height: 1.8; font-weight: 600; }
+    .scard ul.og li::before { content: "— "; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .fact { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 99px; font-size: .86rem; font-weight: 700; color: #fff; background: var(--primary); }
     .fact:nth-child(4n+2) { background: var(--blue); } .fact:nth-child(4n+3) { background: var(--rose); } .fact:nth-child(4n+4) { background: var(--green); }
@@ -386,7 +388,7 @@
     <p><b>Grammar cards (new):</b> deck <i>gr1</i> “Grammar · Gerunds &amp; infinitives”, 38 patterns (verb + -ing · verb + to · verb + sb + to · no <i>to</i> · other patterns), at the end of the tab and on the Flashcards page. The cards test what comes after each verb, never the meaning: Learn and Test show the verb (<i>avoid + …</i>) with three endings (<i>doing / to do / do</i>; <i>from doing</i> for <i>prevent sb</i>), then a sentence from the lesson with the gap and the verb in brackets, which she types (<i>doing</i>, <i>to study</i>, <i>from chatting</i>). There is no Match mode for grammar decks: one ending fits many verbs. Homework: Learn to “mastered”, then one Test.</p>
 
     <h4>5 · Speaking: “Studying abroad”</h4>
-    <p>ОГЭ Задание 3 format, card T9 as in Lesson 1.2. Three points: would you like to study abroad and where; what you could gain; what might be difficult. Point 2 and 3 are the two columns from the listening, so she has the content; listen for the form. First, the Speaking bank (SB p. 14): <i>prefer + -ing / to + base</i>, <i>would prefer + to</i>, <i>would rather + base</i>, <i>would rather sb + past</i>. Ex. 6 key (TB): 1 not to go · 2 speaking / to speak · 3 have, do · 4 to learn, (to) study · 5 not to leave · 6 doing, doing · 7 went. Your one comment: a reason or an example after each point, and one <i>I’d rather / I’d prefer</i> used correctly. The Developing speaking listening (track 4: five students, which one gives no reason?) is an extra: Student C (“I love football… It’s great… I really like it!”) is the model of what not to do.</p>
+    <p>ОГЭ Задание 3 format, card T9 as in Lesson 1.2. Four points: why students study abroad; what they can gain; what difficulties they may face; would you like to and where. Points 2 and 3 are the two columns from the listening, so she has the content; listen for the form. First, the Speaking bank (SB p. 14): <i>prefer + -ing / to + base</i>, <i>would prefer + to</i>, <i>would rather + base</i>, <i>would rather sb + past</i>. Ex. 6 key (TB): 1 not to go · 2 speaking / to speak · 3 have, do · 4 to learn, (to) study · 5 not to leave · 6 doing, doing · 7 went. Your one comment: a reason or an example after each point, and one <i>I’d rather / I’d prefer</i> used correctly. The Developing speaking listening (track 4: five students, which one gives no reason?) is an extra: Student C (“I love football… It’s great… I really like it!”) is the model of what not to do.</p>
 
     <h4>6 · Задание 3: the key</h4>
     <p>A making · B to try · C exhausting · D speaking · E spend · F choose · G to join · H surprised · I have kept · J walking. Key positions: 3 1 4 2 4 1 2 1 3 2. The text is written in the demo’s style (a first-person story, four options for each gap) on today’s topic, and tests what she was taught today and in Lessons 1.1–1.2: <i>worried about</i> + -ing (preposition); <i>encourage sb to</i>; -ing / -ed adjectives (C the weeks were <i>exhausting</i>; H I was <i>surprised</i>); D <i>be used to + -ing</i> against E <i>used to + base</i> (the demo’s gap A trap, now both ways round); F <i>let + base</i> (the book’s typical error); G <i>the first… to</i>; I <i>since</i> → present perfect; J <i>miss + -ing</i>. If she mixes D and E, write the pair on the board: <i>I used to <b>spend</b></i> (a past habit) · <i>I wasn’t used to <b>speaking</b></i> (it wasn’t normal for me).</p>
@@ -839,22 +841,24 @@
         <span class="fact">⏱ 1.5 min to plan</span>
         <span class="fact">🎤 up to 2 min to speak</span>
         <span class="fact">💬 10–12 sentences</span>
-        <span class="fact">✅ all three points</span>
+        <span class="fact">✅ all four points</span>
       </div>
       <div class="scard">
         <h4>You are going to give a talk about studying abroad.</h4>
-        <p>You will have to start in 1.5 minutes and will speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
-        <ol>
-          <li>whether you would like to study abroad and where,</li>
-          <li>what you could gain from it,</li>
-          <li>what might be difficult.</li>
-        </ol>
+        <p>You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:</p>
+        <ul class="og">
+          <li>why many students choose to study abroad;</li>
+          <li>what they can gain from it;</li>
+          <li>what difficulties they may face;</li>
+          <li>whether you would like to study abroad and where.</li>
+        </ul>
         <p style="margin-top:8px">You have to talk continuously.</p>
       </div>
       <div class="timer" data-sec="90" data-label="Plan"></div>
-      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="e.g. yes · Edinburgh / Japan · why?"></div>
+      <div class="plan-row"><b>Point 1</b><input data-k="sp-p1" placeholder="e.g. a good university · a new culture"></div>
       <div class="plan-row"><b>Point 2</b><input data-k="sp-p2" placeholder="e.g. language · independence · an example"></div>
       <div class="plan-row"><b>Point 3</b><input data-k="sp-p3" placeholder="e.g. homesick · expensive · catching up"></div>
+      <div class="plan-row"><b>Point 4</b><input data-k="sp-p4" placeholder="e.g. yes · Edinburgh / Japan · why?"></div>
       <div class="timer" data-sec="120" data-label="Speak"></div>
 
       <h3 style="margin-top:18px">Words and phrases that help</h3>
@@ -874,7 +878,7 @@
       <h3 style="margin-top:18px">Self-check</h3>
       <ul class="check-list" id="spCheck">
         <li><label><input type="checkbox"><span class="t">I started with an opening sentence.</span></label></li>
-        <li><label><input type="checkbox"><span class="t">I talked about all three points.</span></label></li>
+        <li><label><input type="checkbox"><span class="t">I talked about all four points.</span></label></li>
         <li><label><input type="checkbox"><span class="t">Each point had a reason or an example.</span></label></li>
         <li><label><input type="checkbox"><span class="t">I used <i>I’d rather</i> or <i>I’d prefer</i> correctly.</span></label></li>
         <li><label><input type="checkbox"><span class="t">I said about 10–12 sentences and finished with a closing sentence.</span></label></li>
@@ -1325,7 +1329,7 @@
     <div class="exercise" data-extra="x-rec">
       <div class="exercise-label">Speaking · record it <span class="extra-badge">Extra</span></div>
       <h3>“Studying abroad”, recorded</h3>
-      <p class="instr">Record your monologue “Studying abroad” (up to 2 minutes): an opening sentence, all three points with a reason or an example, a closing sentence, and at least one <i>I’d rather</i> or <i>I’d prefer</i>. Send it to me as a voice message.</p>
+      <p class="instr">Record your monologue “Studying abroad” (up to 2 minutes): an opening sentence, all four points with a reason or an example, a closing sentence, and at least one <i>I’d rather</i> or <i>I’d prefer</i>. Send it to me as a voice message.</p>
       <ul class="check-list" id="recCheck">
         <li><label><input type="checkbox"><span class="t">I recorded it and sent it.</span></label></li>
       </ul>
